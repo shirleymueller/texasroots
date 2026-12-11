@@ -83,7 +83,8 @@ const nav = [
           <img src="/logo.png" alt="Texas Roots Bed &amp; Breakfast logo" width="96" height="96" class="h-24 w-24" loading="lazy" />
           <p class="mt-3 text-sm leading-relaxed">{property.address.street}<br />{property.address.city}, {property.address.region} {property.address.postalCode}</p>
           <p class="mt-3 text-sm">A 6-minute walk to Main Street.</p>
-          <p class="mt-3 text-sm"><a href={`mailto:${property.email}`} class="hover:text-white">{property.email}</a></p>
+          <p class="mt-3 text-sm"><a href={`tel:${property.phone.tel}`} class="hover:text-white">{property.phone.display}</a></p>
+          <p class="mt-1 text-sm"><a href={`mailto:${property.email}`} class="hover:text-white">{property.email}</a></p>
         </div>
         <div class="text-sm">
           <p class="western mb-3 text-lg text-gold">Plan your stay</p>

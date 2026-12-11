@@ -60,7 +60,7 @@ const shell = (body: string, preheader = '') => `<!doctype html><html><head><met
 <tr><td align="center" style="background:${C.walnut};padding:22px 24px;font-family:${SERIF};font-size:13px;line-height:1.7;color:${C.cream}">
 <div style="color:${C.gold};letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-bottom:6px">${property.name}</div>
 ${property.address.street}, ${property.address.city}, ${property.address.region} ${property.address.postalCode}<br>
-<a href="mailto:${property.email}" style="color:${C.cream}">${property.email}</a> &nbsp;&middot;&nbsp; <a href="${SITE}" style="color:${C.cream}">texasrootsfredericksburg.com</a>
+<a href="tel:${property.phone.tel}" style="color:${C.cream}">${property.phone.display}</a> &nbsp;&middot;&nbsp; <a href="mailto:${property.email}" style="color:${C.cream}">${property.email}</a><br> <a href="${SITE}" style="color:${C.cream}">texasrootsfredericksburg.com</a>
 </td></tr>
 </table></td></tr></table></body></html>`;
 

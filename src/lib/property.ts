@@ -19,6 +19,7 @@ export const property = {
   tagline: 'A 1950s farmhouse a short walk from Main Street',
   domain: 'https://texasrootsfredericksburg.com',
   email: 'texassunshineproperties@gmail.com', // public contact (confirmed by Shirley Dec 11)
+  phone: { display: '(214) 789-7111', tel: '+12147897111' }, // matches the Google Business Profile (confirmed by Shirley Dec 11)
   // Property manager: copied on every new direct booking (never shown on the site)
   manager: { name: 'Rachel Martinez', company: 'Racen Property Management', email: 'rmartinez@racenfbgtx.com' },
   address: {

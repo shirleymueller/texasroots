@@ -14,6 +14,7 @@ export const lodgingSchema = {
   containedInPlace: { '@type': 'City', name: 'Fredericksburg, Texas' },
   image: [`${property.domain}/og.jpg`],
   ...(confirmed.email ? { email: property.email } : {}),
+  telephone: property.phone.tel,
   address: {
     '@type': 'PostalAddress',
     streetAddress: property.address.street,
