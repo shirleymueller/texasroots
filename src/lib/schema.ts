@@ -22,6 +22,8 @@ export const lodgingSchema = {
   },
   priceRange: confirmed.pricing && range ? `$${Math.round(range.min / 100)}–$${Math.round(range.max / 100)} per night` : '$$',
   numberOfRooms: property.bedrooms,
+  checkinTime: '15:00',
+  checkoutTime: '11:00',
   petsAllowed: true,
   amenityFeature: amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
   containsPlace: {

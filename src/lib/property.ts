@@ -8,7 +8,7 @@
 // Until then the site hides them, and booking runs in "request" mode (no card taken).
 export const confirmed = {
   pricing: true, // nightly rates + minimum stays come from AirDNA (src/data/rates.json); cleaning fee from Airbnb via AirDNA
-  times: false, // check-in / check-out times
+  times: true, // from Airbnb listing: check-in after 3 PM, check-out by 11 AM
   cancellation: false, // cancellation policy text
   email: true, // public email mailbox exists
 };
@@ -36,8 +36,8 @@ export const property = {
     { room: 'Bedroom 3', bed: 'Queen bed' },
     { room: 'Front room', bed: 'Daybed', note: 'Plus armchair and a small desk' },
   ],
-  checkInTime: '4:00 PM', // [VERIFY]
-  checkOutTime: '10:00 AM', // [VERIFY]
+  checkInTime: '3:00 PM',
+  checkOutTime: '11:00 AM',
 };
 
 export const pricing = {
