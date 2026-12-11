@@ -3,7 +3,10 @@ import { env, db, hasDb } from './server';
 import { nightsBetween, todayCentral } from './pricing';
 
 const chicagoDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' });
-const dayOf = (d: Date) => chicagoDay.format(d);
+const pad = (n: number) => String(n).padStart(2, '0');
+/** All-day dates (Airbnb uses these) are calendar days, not moments: read them as-is, never shift by time zone. */
+const dayOf = (d: Date & { dateOnly?: boolean }) =>
+  d.dateOnly ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : chicagoDay.format(d);
 
 let cache: { at: number; nights: Set<string> } | null = null;
 const CACHE_MS = 5 * 60_000;
