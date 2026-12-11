@@ -3,13 +3,13 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-cream: #f6f1e7;
-  --color-sand: #e8dcc6;
+  --color-cream: #f7f1e5;
+  --color-sand: #efe5d1;
   --color-stone: #d6c8ae;
-  --color-ink: #2b2620;
+  --color-ink: #1c1c24;
   --color-muted: #6b6257;
-  --color-cedar: #7a3e22;
-  --color-cedar-dark: #5f2f19;
+  --color-cedar: #8a5a26;
+  --color-cedar-dark: #1c1c24;
   --color-sage: #66745a;
   --color-sky: #e6ecea;
   --font-display: 'Fraunces Variable', Georgia, serif;
