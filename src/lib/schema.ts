@@ -4,12 +4,14 @@ const range = priceRangeCents();
 
 export const lodgingSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LodgingBusiness',
+  '@type': 'BedAndBreakfast',
   '@id': `${property.domain}/#lodging`,
   name: property.name,
   description:
     'Renovated 1950s farmhouse vacation rental in Fredericksburg, Texas. 3 bedrooms, 2 baths, sleeps 7, with a private hot tub and party barn, a 6-minute walk to Main Street.',
   url: property.domain,
+  sameAs: ['https://www.airbnb.com/rooms/52048468'],
+  containedInPlace: { '@type': 'City', name: 'Fredericksburg, Texas' },
   image: [`${property.domain}/og.jpg`],
   ...(confirmed.email ? { email: property.email } : {}),
   address: {
@@ -42,6 +44,7 @@ export const websiteSchema = {
   '@id': `${property.domain}/#website`,
   name: property.name,
   url: property.domain,
+  publisher: { '@id': `${property.domain}/#lodging` },
 };
 
 export const breadcrumb = (items: { name: string; path: string }[]) => ({

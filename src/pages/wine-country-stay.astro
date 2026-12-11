@@ -1,0 +1,63 @@
+---
+import Guide from '../components/Guide.astro';
+import { pricing } from '../lib/property';
+const save = Math.round(pricing.directDiscountRate * 100);
+---
+<Guide
+  title="Wine Country Stay in Fredericksburg, TX | Texas Roots B&B"
+  description="Base your Fredericksburg wine trip at Texas Roots B&B: walk to Main Street tasting rooms, minutes from Wine Road 290, then unwind in the private hot tub."
+  path="/wine-country-stay"
+  crumb="Wine Country Stay"
+  eyebrow="Fredericksburg wine country"
+  h1="A wine country stay in Fredericksburg, Texas"
+  answer={`Texas Roots B&B is a 3-bedroom farmhouse about a 6-minute walk from Main Street in Fredericksburg, where several tasting rooms pour downtown, and a short drive from the wineries on Wine Road 290. It sleeps 7, has a private hot tub and fire pit for the evenings, and booking direct saves you ${save}% on nightly rates and cleaning.`}
+  hero="fire-pit"
+  updated="December 2026"
+  sections={[
+    {
+      h: 'Why stay in town for a wine weekend',
+      p: [
+        'Staying a few blocks from Main Street means part of your tasting can happen on foot. Several wineries have tasting rooms on or near Main Street, along with restaurants, bakeries and beer gardens, so you can park the car for the evening.',
+        'For the wineries out on US-290, the house is on the east side of town, toward Wine Road 290 and Wildseed Farms.',
+      ],
+    },
+    {
+      h: 'Planning your wine trail days',
+      list: [
+        { t: 'Wine Road 290', d: 'The stretch of US-290 between Fredericksburg and Johnson City is lined with wineries. Pick three or four for a relaxed day rather than trying to see them all.' },
+        { t: 'Book a driver or tour', d: 'Hire a driver or join a wine tour so everyone in your group can taste.' },
+        { t: 'Reserve ahead', d: 'Many wineries require or prefer reservations, especially on weekends and for groups. Book tastings before you arrive.' },
+        { t: 'Mix in something else', d: 'Wildseed Farms is a few minutes east on US-290, and Luckenbach is about 15 minutes southeast for live music.' },
+      ],
+    },
+    {
+      h: 'Evenings back at the house',
+      p: [
+        'Bring a bottle home from the trail and finish the day at the fire pit or in the private hot tub. The kitchen is fully equipped, and the dining table seats eight for a long dinner in.',
+        'The party barn has bar seating, a ping pong table and a smart TV, so there is room to spread out when the group wants to keep the night going.',
+      ],
+      photo: 'barn-inside',
+    },
+    {
+      h: 'Good to know before you book',
+      list: [
+        { t: 'Sleeps 7', d: 'A king bedroom, two queen bedrooms and a daybed in the front room, with 2 bathrooms.' },
+        { t: 'Check-in and check-out', d: 'Check-in is after 3:00 PM and check-out is by 11:00 AM.' },
+        { t: 'Hot tub rules', d: 'No food, drinks, oils or lotions in the tub, and rinse off first.' },
+        { t: 'Price', d: `Your total, including the 13% Texas and Fredericksburg hotel tax, is shown before you pay. Booking direct is always less than our Airbnb price.` },
+      ],
+    },
+  ]}
+  faqs={[
+    { q: 'How far is Texas Roots from Main Street?', a: 'About a 6-minute walk. Several downtown tasting rooms, restaurants and shops are within walking distance.' },
+    { q: 'How far is Wine Road 290 from the house?', a: 'Wine Road 290 is the stretch of US-290 running east from Fredericksburg toward Johnson City. The house is on the east side of town, so the first wineries are a short drive away.' },
+    { q: 'Can we bring wine back to the house?', a: 'Yes. Enjoy it at the fire pit, on the patio or in the party barn. Please keep drinks and glasses out of the hot tub.' },
+    { q: 'How many people does it sleep?', a: 'Up to 7 overnight guests across a king bedroom, two queen bedrooms and a daybed.' },
+  ]}
+  related={[
+    { href: '/things-to-do', label: 'Things to do in Fredericksburg' },
+    { href: '/group-getaways', label: 'Group getaways' },
+    { href: '/pet-friendly-rental', label: 'Bringing your dog' },
+    { href: '/faq', label: 'FAQ' },
+  ]}
+/>

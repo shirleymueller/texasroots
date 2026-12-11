@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 const pages = [
   ['/', '1.0'], ['/property', '0.9'], ['/book', '0.9'], ['/things-to-do', '0.8'],
+  ['/wine-country-stay', '0.8'], ['/group-getaways', '0.8'], ['/pet-friendly-rental', '0.7'],
   ['/faq', '0.7'], ['/contact', '0.6'], ['/privacy-policy', '0.2'], ['/terms', '0.2'],
 ];
 export const GET: APIRoute = () => {

@@ -1,0 +1,53 @@
+---
+import Guide from '../components/Guide.astro';
+import { pricing } from '../lib/property';
+const fee = pricing.petFeePerNight;
+---
+<Guide
+  title="Pet-Friendly Fredericksburg Rental | Texas Roots B&B"
+  description={`Bring your dog to Fredericksburg: Texas Roots B&B welcomes pets case by case at $${fee} per pet, per night. 3 bedrooms, hot tub, near Main Street.`}
+  path="/pet-friendly-rental"
+  crumb="Pet-Friendly Rental"
+  eyebrow="Bring the dog"
+  h1="A pet-friendly vacation rental in Fredericksburg"
+  answer={`Yes, you can bring your pet to Texas Roots B&B. We consider pets case by case, up to ${pricing.maxPets} per stay, at $${fee} per pet, per night. Add your pet when you book and tell us the breed and weight. The house is a 3-bedroom farmhouse that sleeps 7, about a 6-minute walk from Main Street.`}
+  hero="backyard"
+  updated="December 2026"
+  sections={[
+    {
+      h: 'How booking with a pet works',
+      list: [
+        { t: 'Add pets when you book', d: `Choose the number of pets in the booking box. The pet fee of $${fee} per pet, per night is added to your total before you pay.` },
+        { t: 'Tell us about your pet', d: 'Add the breed and weight in the notes. Pets are approved case by case, and we will contact you if we have any questions.' },
+        { t: 'Up to two pets', d: `We allow up to ${pricing.maxPets} pets per stay. For anything else, contact us before booking.` },
+      ],
+    },
+    {
+      h: 'Room to relax, inside and out',
+      p: [
+        'The grounds have shade trees, a fire pit circle, a covered ping pong area and the party barn, so there is space to spend time outside together.',
+        'Inside, the house has 3 bedrooms, 2 bathrooms, a leather sectional and a fully equipped kitchen.',
+      ],
+      photo: 'orchard',
+    },
+    {
+      h: 'Out and about with your dog',
+      p: [
+        'Main Street is about a 6-minute walk from the house. Many patios and beer gardens in town welcome well-behaved, leashed dogs, but rules vary, so check with each spot before you go.',
+        'Lady Bird Johnson Municipal Park, just south of town, has walking trails and a creek. For state parks like Enchanted Rock, check the park’s current pet rules before your visit.',
+      ],
+    },
+  ]}
+  faqs={[
+    { q: 'Is Texas Roots B&B pet friendly?', a: `Yes. Pets are welcome case by case, up to ${pricing.maxPets} per stay, at $${fee} per pet, per night.` },
+    { q: 'How do I add my pet to a booking?', a: 'Select the number of pets in the booking box and add the breed and weight in your notes. The pet fee is included in your total before you pay.' },
+    { q: 'Is the pet fee per night?', a: `Yes, $${fee} per pet, per night. For example, one dog for a 2-night stay adds $${fee * 2}.` },
+    { q: 'Can I bring my dog to Main Street?', a: 'Main Street is about a 6-minute walk away. Many patios welcome leashed dogs, but check each business’s rules first.' },
+  ]}
+  related={[
+    { href: '/property', label: 'Tour the house' },
+    { href: '/things-to-do', label: 'Things to do in Fredericksburg' },
+    { href: '/wine-country-stay', label: 'Wine country stay' },
+    { href: '/faq', label: 'FAQ' },
+  ]}
+/>

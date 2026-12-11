@@ -1,0 +1,66 @@
+---
+import Guide from '../components/Guide.astro';
+import { pricing } from '../lib/property';
+const save = Math.round(pricing.directDiscountRate * 100);
+---
+<Guide
+  title="Fredericksburg Group Rental with Hot Tub | Texas Roots B&B"
+  description="Plan a girls' trip, family weekend or reunion in Fredericksburg: Texas Roots B&B sleeps 7 with a private hot tub, party barn, fire pit and a table for 8."
+  path="/group-getaways"
+  crumb="Group Getaways"
+  eyebrow="Bring the whole crew"
+  h1="A Fredericksburg group getaway with a hot tub and party barn"
+  answer={`Texas Roots B&B sleeps up to 7 guests in 3 bedrooms plus a daybed, with 2 bathrooms, a private hot tub, a party barn with ping pong and bar seating, a fire pit and a dining table for 8. It is about a 6-minute walk from Main Street, and booking direct saves you ${save}% on nightly rates and cleaning.`}
+  hero="party-barn"
+  updated="December 2026"
+  sections={[
+    {
+      h: 'Who it works best for',
+      list: [
+        { t: 'Girls’ trips and bachelorette weekends', d: 'Wine tasting by day, the hot tub and fire pit by night, and the party barn for games.' },
+        { t: 'Family weekends', d: 'A full kitchen, a table that seats eight and a backyard with cornhole and ping pong.' },
+        { t: 'Friends’ reunions', d: 'Walk to dinner on Main Street, then come back to the barn to keep catching up.' },
+      ],
+    },
+    {
+      h: 'Where everyone sleeps',
+      list: [
+        { t: 'Bedroom 1', d: 'King bed with a shiplap accent wall.' },
+        { t: 'Bedroom 2', d: 'Queen bed.' },
+        { t: 'Bedroom 3', d: 'Queen bed.' },
+        { t: 'Front room', d: 'Daybed, plus an armchair and a small desk.' },
+        { t: 'Bathrooms', d: 'Two full bathrooms with walk-in showers.' },
+      ],
+      photo: 'bedroom-king',
+    },
+    {
+      h: 'Space to be together',
+      p: [
+        'The party barn is the heart of a group stay: barrel bar tables, bar stools, a pass-through window, a ping pong table and a smart TV for the game.',
+        'Out back there is a private hot tub, a fire pit circle with Adirondack chairs, cornhole and shaded patio seating. Inside, the leather sectional and the dining table for eight make it easy to hang out together.',
+      ],
+      photo: 'barn-inside',
+    },
+    {
+      h: 'Good to know for groups',
+      list: [
+        { t: 'Up to 7 overnight guests', d: 'This is the maximum for overnight stays.' },
+        { t: 'Planning an event?', d: 'The party barn is great for a relaxed get-together with your group. If you are planning an event or extra visitors, please contact us before booking.' },
+        { t: 'Hot tub rules', d: 'Rinse off first and keep food, drinks, oils and lotions out of the tub. A minimum $65 charge applies if it is left dirty.' },
+        { t: 'Splitting the cost', d: 'Your full total, including the 13% hotel tax, is shown before you pay, so it is easy to divide among the group.' },
+      ],
+    },
+  ]}
+  faqs={[
+    { q: 'How many people can stay at Texas Roots B&B?', a: 'Up to 7 overnight guests: a king bedroom, two queen bedrooms and a daybed in the front room.' },
+    { q: 'Is there a hot tub?', a: 'Yes, a private hot tub in the backyard, just for your group.' },
+    { q: 'What is in the party barn?', a: 'Barrel bar tables, bar stools, a pass-through window, a ping pong table and a smart TV.' },
+    { q: 'Can we host a party or event?', a: 'The party barn is great for a relaxed get-together with your group. If you are planning an event, please contact us before booking.' },
+  ]}
+  related={[
+    { href: '/property', label: 'Tour the house' },
+    { href: '/wine-country-stay', label: 'Wine country stay' },
+    { href: '/things-to-do', label: 'Things to do in Fredericksburg' },
+    { href: '/contact', label: 'Ask about your group' },
+  ]}
+/>

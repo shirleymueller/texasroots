@@ -25,7 +25,7 @@ const slides = await Promise.all(
       data-src={s.src}
       data-srcset={s.srcset}
       sizes="100vw"
-      alt={i === 0 ? s.alt : ''}
+      alt={s.alt}
       aria-hidden={i === 0 ? undefined : 'true'}
       loading={i === 0 ? 'eager' : 'lazy'}
       fetchpriority={i === 0 ? 'high' : 'low'}

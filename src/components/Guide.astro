@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import { breadcrumb, faqSchema, lodgingSchema } from '../lib/schema';
+
+interface Section { h: string; p?: string[]; list?: { t: string; d: string }[]; photo?: string }
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumb: string;
+  eyebrow: string;
+  h1: string;
+  answer: string; // answer-first opening, self-contained
+  hero: string;
+  sections: Section[];
+  faqs: { q: string; a: string }[];
+  related: { href: string; label: string }[];
+  updated: string; // e.g. 'December 2026'
+}
+const { title, description, path, crumb, eyebrow, h1, answer, hero, sections, faqs, related, updated } = Astro.props;
+---
+<Base title={title} description={description} schema={[lodgingSchema, faqSchema(faqs), breadcrumb([{ name: crumb, path }])]}>
+  <article>
+    <header class="wrap grid gap-8 pt-10 pb-6 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="western mt-3 text-4xl sm:text-5xl">{h1}</h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink/85">{answer}</p>
+        <p class="mt-4 text-sm text-muted">By the Texas Roots B&amp;B hosts · Last updated {updated}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/book" class="btn-primary">Check availability</a>
+          <a href="/property" class="btn-ghost">Tour the house</a>
+        </div>
+      </div>
+      <Photo name={hero} eager class="aspect-[4/3] w-full rounded-lg ring-1 ring-gold/30" />
+    </header>
+
+    {sections.map((s) => (
+      <section class="wrap max-w-3xl py-6">
+        <h2 class="western text-3xl">{s.h}</h2>
+        {s.p?.map((t) => <p class="mt-4 leading-relaxed text-ink/85">{t}</p>)}
+        {s.list && (
+          <ul class="mt-5 space-y-3">
+            {s.list.map((i) => <li class="leading-relaxed text-ink/85"><strong class="text-ink">{i.t}.</strong> {i.d}</li>)}
+          </ul>
+        )}
+        {s.photo && <Photo name={s.photo} class="mt-6 aspect-[16/10] w-full rounded-lg ring-1 ring-gold/30" />}
+      </section>
+    ))}
+
+    <section class="wrap max-w-3xl py-8">
+      <h2 class="western text-3xl">Questions guests ask</h2>
+      <div class="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+        {faqs.map((f) => (
+          <div class="py-5">
+            <h3 class="font-display text-lg">{f.q}</h3>
+            <p class="mt-2 leading-relaxed text-ink/80">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap max-w-3xl pb-14">
+      <div class="card p-6">
+        <p class="eyebrow">Keep planning</p>
+        <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          {related.map((r) => <li><a href={r.href} class="text-cedar underline">{r.label}</a></li>)}
+        </ul>
+        <a href="/book" class="btn-primary mt-6">Book direct and save</a>
+      </div>
+    </section>
+  </article>
+</Base>
