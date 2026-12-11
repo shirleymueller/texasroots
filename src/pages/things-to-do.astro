@@ -2,6 +2,20 @@
 import Base from '../layouts/Base.astro';
 import { breadcrumb } from '../lib/schema';
 
+const guides = [
+  { href: '/best-time-to-visit-fredericksburg', t: 'Best time to visit', d: 'Fredericksburg season by season, and when to book early.' },
+  { href: '/fredericksburg-weekend-itinerary', t: 'Weekend itinerary', d: 'Two days of Main Street, Enchanted Rock and wineries.' },
+  { href: '/wine-country-stay', t: 'Wine country stay', d: 'Tasting rooms downtown and Wine Road 290.' },
+  { href: '/enchanted-rock-guide', t: 'Enchanted Rock', d: 'Day passes, the Summit Trail and tips.' },
+  { href: '/fredericksburg-wildflowers', t: 'Bluebonnets & wildflowers', d: 'Wildseed Farms and the Willow City Loop.' },
+  { href: '/fredericksburg-peach-season', t: 'Peach season', d: 'When and where to find Hill Country peaches.' },
+  { href: '/fredericksburg-oktoberfest', t: 'Oktoberfest', d: 'Dates, tips and staying near Marktplatz.' },
+  { href: '/christmas-in-fredericksburg', t: 'Christmas in Fredericksburg', d: 'Nights of Lights, the pyramid and the parade.' },
+  { href: '/fredericksburg-with-kids', t: 'With kids', d: 'Family favorites in and around town.' },
+  { href: '/group-getaways', t: 'Group getaways', d: 'Girls’ trips, family weekends and reunions.' },
+  { href: '/pet-friendly-rental', t: 'Bringing your dog', d: 'Pet-friendly stays at Texas Roots.' },
+];
+
 const sections = [
   {
     h: 'Walk to Main Street',
@@ -55,7 +69,18 @@ const sections = [
     <h1 class="western mt-3 text-4xl  sm:text-5xl">Things to do in Fredericksburg, Texas</h1>
     <p class="mt-4 text-lg leading-relaxed text-ink/80">Our favorite ways to spend a Hill Country weekend, from the wine trail to Enchanted Rock, all within easy reach of Texas Roots B&amp;B.</p>
     <p class="mt-2 text-sm text-muted">Hours, reservations and prices change, so check each place before you go. Last updated December 2026.</p>
-    <p class="mt-4 text-ink/85">Planning a specific kind of trip? See our guides to a <a href="/wine-country-stay" class="text-cedar underline">wine country stay</a>, <a href="/group-getaways" class="text-cedar underline">group getaways</a> and <a href="/pet-friendly-rental" class="text-cedar underline">bringing your dog</a>.</p>
+  </section>
+
+  <section class="wrap mt-10 max-w-5xl" aria-labelledby="guides">
+    <h2 id="guides" class="western text-3xl">Fredericksburg trip guides</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {guides.map((g) => (
+        <a href={g.href} class="card block p-5 no-underline transition hover:-translate-y-0.5">
+          <p class="font-display text-lg font-bold text-ink">{g.t}</p>
+          <p class="mt-1 text-sm text-muted">{g.d}</p>
+        </a>
+      ))}
+    </div>
   </section>
 
   {sections.map((s) => (

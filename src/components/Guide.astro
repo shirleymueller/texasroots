@@ -17,8 +17,9 @@ interface Props {
   faqs: { q: string; a: string }[];
   related: { href: string; label: string }[];
   updated: string; // e.g. 'December 2026'
+  sources?: { href: string; label: string }[]; // official pages to confirm dates, hours and prices
 }
-const { title, description, path, crumb, eyebrow, h1, answer, hero, sections, faqs, related, updated } = Astro.props;
+const { title, description, path, crumb, eyebrow, h1, answer, hero, sections, faqs, related, updated, sources = [] } = Astro.props;
 ---
 <Base title={title} description={description} schema={[lodgingSchema, faqSchema(faqs), breadcrumb([{ name: crumb, path }])]}>
   <article>
@@ -60,6 +61,16 @@ const { title, description, path, crumb, eyebrow, h1, answer, hero, sections, fa
         ))}
       </div>
     </section>
+
+    {sources.length > 0 && (
+      <section class="wrap max-w-3xl pb-6">
+        <h2 class="font-display text-lg font-bold">Official info</h2>
+        <p class="mt-1 text-sm text-muted">Dates, hours and prices change. Confirm with these official sources before you go.</p>
+        <ul class="mt-3 space-y-1 text-sm">
+          {sources.map((s) => <li><a href={s.href} rel="noopener" target="_blank" class="text-cedar underline">{s.label}</a></li>)}
+        </ul>
+      </section>
+    )}
 
     <section class="wrap max-w-3xl pb-14">
       <div class="card p-6">
