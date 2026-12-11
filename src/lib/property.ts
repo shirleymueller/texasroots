@@ -10,7 +10,7 @@ export const confirmed = {
   pricing: false, // nightly rates, cleaning fee, minimum nights
   times: false, // check-in / check-out times
   cancellation: false, // cancellation policy text
-  email: false, // public email mailbox exists
+  email: true, // public email mailbox exists
 };
 
 export const property = {
@@ -18,7 +18,7 @@ export const property = {
   shortName: 'Texas Roots',
   tagline: 'A 1950s farmhouse a short walk from Main Street',
   domain: 'https://texasrootsfredericksburg.com',
-  email: 'hello@texasrootsfredericksburg.com', // [VERIFY] public contact address
+  email: 'texassunshineproperties@gmail.com', // public contact (confirmed by Shirley Dec 11)
   address: {
     street: '809 E Highway St',
     city: 'Fredericksburg',
