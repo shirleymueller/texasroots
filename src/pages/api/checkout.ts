@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { isAvailable } from '../../lib/availability';
 import { releaseStaleHolds } from '../../lib/bookings';
-import { quote, validateStay } from '../../lib/pricing';
+import { money, quote, validateStay } from '../../lib/pricing';
 import { pricing, property } from '../../lib/property';
 import { bookingMode, db, json, siteUrl, stripe } from '../../lib/server';
 
@@ -61,10 +61,18 @@ export const POST: APIRoute = async ({ request }) => {
 
     // 2. Stripe Checkout. Line items are built from the server-side quote only.
     const base = siteUrl(request);
-    const lines = [
-      { name: `Lodging · ${q.nights} night${q.nights > 1 ? 's' : ''} (${stay.checkIn} to ${stay.checkOut})`, amount: q.lodging },
-      { name: 'Cleaning fee', amount: q.cleaning },
+    // Stripe line items can't be negative, so the book-direct discount comes off the lodging line (any rest off cleaning).
+    const offLodging = Math.min(q.discount, q.lodging);
+    const offCleaning = q.discount - offLodging;
+    const lines: { name: string; amount: number; description?: string }[] = [
+      {
+        name: `Lodging · ${q.nights} night${q.nights > 1 ? 's' : ''} (${stay.checkIn} to ${stay.checkOut})`,
+        amount: q.lodging - offLodging,
+        description: `Includes your book-direct savings of ${money(q.discount)}`,
+      },
+      ...(q.cleaning - offCleaning > 0 ? [{ name: 'Cleaning fee', amount: q.cleaning - offCleaning }] : []),
       ...(q.petFee ? [{ name: `Pet fee · ${stay.pets} pet${stay.pets > 1 ? 's' : ''} × ${q.nights} nights`, amount: q.petFee }] : []),
+      { name: 'Damage protection fee', amount: q.damageFee },
       { name: `Texas & Fredericksburg lodging tax (${Math.round(pricing.lodgingTaxRate * 100)}%)`, amount: q.tax },
     ];
     const session = await stripe().checkout.sessions.create({
@@ -73,7 +81,7 @@ export const POST: APIRoute = async ({ request }) => {
       expires_at: sessionExpires,
       line_items: lines.map((l) => ({
         quantity: 1,
-        price_data: { currency: pricing.currency, unit_amount: l.amount, product_data: { name: l.name } },
+        price_data: { currency: pricing.currency, unit_amount: l.amount, product_data: { name: l.name, ...(l.description ? { description: l.description } : {}) } },
       })),
       metadata: {
         booking_id: booking.id,

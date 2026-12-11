@@ -55,6 +55,12 @@ export const pricing = {
   // Fredericksburg city HOT 7% + Texas state HOT 6% = 13%.
   // Applied to nightly rate + cleaning + pet fees. Confirm with your CPA.
   lodgingTaxRate: 0.13,
+  // Book direct and save: % off nightly rates + cleaning versus the same stay on Airbnb (decided Dec 11).
+  directDiscountRate: 0.08,
+  // Flat damage protection fee per stay (decided Dec 11). Taxed like the other fees. Confirm with your CPA.
+  damageFee: 49,
+  // The discount is raised when needed so a direct guest always pays at least this much less than on Airbnb.
+  minDirectSavings: 10,
   // Optional date overrides, e.g. holidays or Oktoberfest: { '2027-10-01': 350 }
   nightlyOverrides: {} as Record<string, number>,
 };

@@ -4,7 +4,8 @@ import { breadcrumb, faqSchema } from '../lib/schema';
 import { confirmed, policies, pricing, property } from '../lib/property';
 
 const all = [
-  { q: 'Why should I book direct instead of on Airbnb?', a: 'It is the same house and the same hosts, but booking on our website skips the booking-site guest service fee. You see your full price, including lodging tax, before you pay.' },
+  { q: 'Why should I book direct instead of on Airbnb?', a: `Same house, same hosts, lower price. Booking on our website takes ${Math.round(pricing.directDiscountRate * 100)}% off the nightly rates and cleaning fee, and your total is always lower than our Airbnb price for the same stay. You see the full price, including lodging tax, before you pay.` },
+  { q: 'What is the damage protection fee?', a: `Every direct booking includes a flat $${pricing.damageFee} damage protection fee. It helps us cover accidental damage during your stay, and it is already included in the savings we show you, so booking direct still costs less than Airbnb.` },
   { q: 'How does booking direct work?', a: 'Pick your dates on our Book Direct page and send a request. We confirm availability and your total, including lodging tax, by email.', show: !confirmed.pricing },
   { q: 'Is it safe to pay on this website?', a: 'Yes. Payments are handled by Stripe, a major card processor. Your card details are entered on Stripe’s secure checkout page and never touch our website.', show: confirmed.pricing },
   { q: 'How many guests can stay?', a: `Up to ${property.maxGuests} guests. There is a king bed, two queen beds and a daybed in the front room.` },

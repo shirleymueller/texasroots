@@ -9,7 +9,8 @@ import { confirmed, policies, pricing, property } from '../lib/property';
     <h2>Your reservation</h2>
     <p>A reservation is confirmed when we confirm it in writing and full payment is received. The guest who books must stay at the property. Maximum occupancy is {property.maxGuests} overnight guests.</p>
     <h2>Payment &amp; taxes</h2>
-    <p>Your total includes the nightly rate, cleaning fee, any pet fees and the {Math.round(pricing.lodgingTaxRate * 100)}% Texas and Fredericksburg hotel occupancy tax required on stays under 30 days.</p>
+    <p>Your total includes the nightly rate and cleaning fee (less your {Math.round(pricing.directDiscountRate * 100)}% book-direct savings), any pet fees, a flat ${pricing.damageFee} damage protection fee, and the {Math.round(pricing.lodgingTaxRate * 100)}% Texas and Fredericksburg hotel occupancy tax required on stays under 30 days.</p>
+    <p>The damage protection fee is non-refundable once your stay begins and helps cover accidental damage. It does not cover intentional damage, damage from violating the house rules, or excessive cleaning; guests remain responsible for those costs.</p>
     <h2>Cancellation</h2>
     {confirmed.cancellation ? <ul>{policies.cancellation.map((c) => <li>{c}</li>)}</ul> : <p>Your cancellation terms are included in your booking confirmation.</p>}
     <h2>House rules</h2>

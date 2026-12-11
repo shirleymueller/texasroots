@@ -15,6 +15,7 @@ export interface BookingRow {
   total_amount: number;
   tax_amount: number;
   notes: string | null;
+  price_breakdown?: { discount?: number; damageFee?: number; savings?: number } | null;
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -74,6 +75,7 @@ const table = (b: BookingRow) => `<table role="presentation" width="100%" cellpa
 ${row('Check-in', `${nice(b.check_in)} &middot; ${property.checkInTime}`)}
 ${row('Check-out', `${nice(b.check_out)} &middot; ${property.checkOutTime}`)}
 ${row('Guests', `${b.guests}${b.pets ? ` + ${b.pets} pet${b.pets > 1 ? 's' : ''}` : ''}`)}
+${b.price_breakdown?.savings ? row('Book-direct savings', `<strong style="color:${C.cedar}">${money(b.price_breakdown.savings)}</strong> <span style="color:${C.muted};font-size:13px">vs. Airbnb</span>`) : ''}
 ${row('Total paid', `<strong>${money(b.total_amount)}</strong><br><span style="color:${C.muted};font-size:13px">incl. ${money(b.tax_amount)} lodging tax</span>`)}
 ${row('Confirmation #', `<strong style="letter-spacing:1px">${b.id.slice(0, 8).toUpperCase()}</strong>`, true)}
 </table>`;

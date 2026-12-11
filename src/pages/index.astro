@@ -33,7 +33,7 @@ const nearby = [
         Texas Roots B&amp;B <span class="block text-gold text-[0.55em] leading-tight mt-3 font-display font-bold tracking-normal">– Fredericksburg Hill Country Stay</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream/90">
-        A 1950s farmhouse with a private hot tub, a party barn and room for {property.maxGuests}, a short walk from Main Street. Book direct and skip the booking-site fees.
+        A 1950s farmhouse with a private hot tub, a party barn and room for {property.maxGuests}, a short walk from Main Street. Book direct and save {Math.round(pricing.directDiscountRate * 100)}%.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="/book" class="btn-gold">Check Availability &amp; Book Direct</a>
@@ -48,7 +48,7 @@ const nearby = [
   <!-- Book direct band -->
   <section class="border-y-2 border-gold/50 bg-rust text-cream">
     <div class="wrap flex flex-col items-start justify-between gap-4 py-5 sm:flex-row sm:items-center">
-      <p class="western text-xl sm:text-2xl">Book direct &amp; save. No booking-site fee.</p>
+      <p class="western text-xl sm:text-2xl">Book direct &amp; save {Math.round(pricing.directDiscountRate * 100)}%.</p>
       <a href="/book" class="btn bg-cream text-rust hover:bg-white">See open dates</a>
     </div>
   </section>
@@ -115,8 +115,8 @@ const nearby = [
       <Photo name="backyard" class="aspect-[4/3] h-full w-full md:aspect-auto" />
       <div class="p-8 sm:p-12">
         <p class="eyebrow">Book direct</p>
-        <h2 class="western mt-3 text-4xl">Same house. Same hosts. No booking-site fee.</h2>
-        <p class="mt-4 leading-relaxed text-cream/85">{confirmed.pricing ? 'See live availability and your exact total, tax included, before you book. Nightly rates follow the season.' : 'Pick your dates and send a request. We confirm availability and your total, tax included, by email.'}</p>
+        <h2 class="western mt-3 text-4xl">Same house. Same hosts. Lower price.</h2>
+        <p class="mt-4 leading-relaxed text-cream/85">{confirmed.pricing ? `Save ${Math.round(pricing.directDiscountRate * 100)}% on nightly rates and cleaning when you book here, always less than our Airbnb price. See live availability and your exact total, tax included, before you book.` : 'Pick your dates and send a request. We confirm availability and your total, tax included, by email.'}</p>
         <a href="/book" class="btn-gold mt-7">Book Texas Roots Direct</a>
       </div>
     </div>

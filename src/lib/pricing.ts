@@ -63,9 +63,13 @@ export interface Quote {
   lodging: number; // cents
   cleaning: number; // cents
   petFee: number; // cents
+  discount: number; // cents, book-direct discount (positive number, subtracted)
+  damageFee: number; // cents
   taxableSubtotal: number; // cents
   tax: number; // cents
   total: number; // cents
+  airbnbTotal: number; // cents, same stay booked on Airbnb (same prices, no discount or damage fee), tax included
+  savings: number; // cents, airbnbTotal - total
 }
 
 export type Validation = { ok: true } | { ok: false; error: string };
@@ -98,9 +102,18 @@ export function quote(req: StayRequest): Quote {
   const lodging = nights.reduce((s, d) => s + rateFor(d), 0);
   const cleaning = cleaningFeeCents();
   const petFee = Math.round(pricing.petFeePerNight * 100) * req.pets * nights.length;
-  const taxableSubtotal = lodging + cleaning + petFee;
+  const damageFee = Math.round(pricing.damageFee * 100);
+  // 8% off nightly + cleaning, but never less than the damage fee + minimum savings, so direct is always cheaper than Airbnb.
+  const discount = Math.min(
+    lodging + cleaning,
+    Math.max(Math.round((lodging + cleaning) * pricing.directDiscountRate), damageFee + Math.round(pricing.minDirectSavings * 100)),
+  );
+  const taxableSubtotal = lodging + cleaning + petFee - discount + damageFee;
   const tax = Math.round(taxableSubtotal * pricing.lodgingTaxRate);
-  return { nights: nights.length, nightly, lodging, cleaning, petFee, taxableSubtotal, tax, total: taxableSubtotal + tax };
+  const total = taxableSubtotal + tax;
+  const airbnbBase = lodging + cleaning + petFee;
+  const airbnbTotal = airbnbBase + Math.round(airbnbBase * pricing.lodgingTaxRate);
+  return { nights: nights.length, nightly, lodging, cleaning, petFee, discount, damageFee, taxableSubtotal, tax, total, airbnbTotal, savings: airbnbTotal - total };
 }
 
 export const money = (cents: number) =>

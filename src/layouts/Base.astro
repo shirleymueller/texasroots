@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { property } from '../lib/property';
+import { pricing, property } from '../lib/property';
 
 interface Props {
   title: string;
@@ -96,7 +96,7 @@ const nav = [
         </div>
         <div class="text-sm">
           <p class="western mb-3 text-lg text-gold">Book direct &amp; save</p>
-          <p class="leading-relaxed">Booking here skips the booking-site service fees. Same house, same hosts, no booking-site fee.</p>
+          <p class="leading-relaxed">Booking here saves you {Math.round(pricing.directDiscountRate * 100)}% on nightly rates and cleaning. Same house, same hosts, lower price.</p>
           <p class="mt-4"><a href="/contact" class="hover:text-white">Contact us</a> · <a href="/privacy-policy" class="hover:text-white">Privacy</a> · <a href="/terms" class="hover:text-white">Terms</a></p>
         </div>
       </div>
