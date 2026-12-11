@@ -61,9 +61,8 @@ export const policies = {
   // Firm policy, matching Texas Roots' Airbnb listing.
   cancellation: [
     'Full refund if you cancel at least 30 days before check-in.',
-    'Full refund if you cancel within 24 hours of booking, as long as check-in is at least 7 days away.',
-    'Cancel 7 to 30 days before check-in: 50% of the nightly rate is refunded, plus the cleaning fee and taxes in full.',
-    'Cancel less than 7 days before check-in: the nightly rate is not refunded; the cleaning fee and taxes are refunded.',
+    'Partial refund (50%) if you cancel 7 to 30 days before check-in.',
+    'No refund if you cancel less than 7 days before check-in.',
   ],
   houseRules: [
     'Maximum 7 overnight guests.',
