@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { lodgingSchema, websiteSchema } from '../lib/schema';
-import { property, pricing } from '../lib/property';
+import { confirmed, property, pricing } from '../lib/property';
 
 const highlights = [
   { t: 'Private hot tub', d: 'Soak under Hill Country stars after a day on the wine trail.' },
@@ -35,7 +35,7 @@ const nearby = [
           <a href="/property" class="btn-ghost">Tour the House</a>
         </div>
         <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          <li>3 bedrooms · 2 baths</li><li>Sleeps {property.maxGuests}</li><li>Pet friendly (ask us)</li><li>Secure checkout</li>
+          <li>3 bedrooms · 2 baths</li><li>Sleeps {property.maxGuests}</li><li>Pet friendly (ask us)</li><li>Book direct</li>
         </ul>
       </div>
       <div class="grid grid-cols-5 grid-rows-2 gap-3">
@@ -102,7 +102,7 @@ const nearby = [
       <div class="p-8 sm:p-12">
         <p class="eyebrow">Book direct</p>
         <h2 class="mt-3 text-3xl">Same house. Same hosts. No booking-site fee.</h2>
-        <p class="mt-4 leading-relaxed text-ink/80">See live availability, get your exact total with tax up front, and pay securely by card. Rates from ${pricing.weeknightRate}/night.</p>
+        <p class="mt-4 leading-relaxed text-ink/80">See live availability, {confirmed.pricing ? `get your exact total with tax up front, and pay securely by card. Rates from $${pricing.weeknightRate}/night.` : 'pick your dates, and get your total with tax confirmed by email. No booking-site fee.'}</p>
         <a href="/book" class="btn-primary mt-6">Book Texas Roots Direct</a>
       </div>
     </div>

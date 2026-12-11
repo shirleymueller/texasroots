@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Booker from '../components/Booker.astro';
 import { photos } from '../lib/photos';
-import { amenities, policies, pricing, property } from '../lib/property';
+import { amenities, confirmed, policies, pricing, property } from '../lib/property';
 import { breadcrumb, lodgingSchema } from '../lib/schema';
 ---
 <Base
@@ -51,7 +51,7 @@ import { breadcrumb, lodgingSchema } from '../lib/schema';
       </ul>
 
       <h2>Arrival &amp; parking</h2>
-      <p>Plenty of on-site parking is available to the left side of the house, on the right side of the gravel drive. Main Street is a 1-minute drive or 6-minute walk. Check-in is {property.checkInTime} and check-out is {property.checkOutTime}.</p>
+      <p>Plenty of on-site parking is available to the left side of the house, on the right side of the gravel drive. Main Street is a 1-minute drive or 6-minute walk.{confirmed.times && ` Check-in is ${property.checkInTime} and check-out is ${property.checkOutTime}.`}</p>
 
       <h2>Pets</h2>
       <p>Pets are welcome on a case-by-case basis at ${pricing.petFeePerNight} per pet, per night. Add your pet when you book and tell us the breed and weight.</p>
@@ -59,8 +59,8 @@ import { breadcrumb, lodgingSchema } from '../lib/schema';
       <h2>House rules</h2>
       <ul>{policies.houseRules.map((r) => <li>{r}</li>)}</ul>
 
-      <h2>Cancellation policy</h2>
-      <ul>{policies.cancellation.map((r) => <li>{r}</li>)}</ul>
+      {confirmed.cancellation && <h2>Cancellation policy</h2>}
+      {confirmed.cancellation && <ul>{policies.cancellation.map((r) => <li>{r}</li>)}</ul>}
     </article>
 
     <div class="lg:sticky lg:top-24 lg:self-start" id="book">

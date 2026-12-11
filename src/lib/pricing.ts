@@ -1,4 +1,4 @@
-import { pricing } from './property';
+import { confirmed, pricing } from './property';
 
 const DAY = 86_400_000;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -64,7 +64,7 @@ export function validateStay(req: StayRequest, maxGuests: number): Validation {
   if (a < today) return { ok: false, error: 'Check-in can’t be in the past.' };
   if (a > today + 540 * DAY) return { ok: false, error: 'We take bookings up to 18 months out.' };
   const n = (b - a) / DAY;
-  if (n < pricing.minNights) return { ok: false, error: `Minimum stay is ${pricing.minNights} nights.` };
+  if (confirmed.pricing && n < pricing.minNights) return { ok: false, error: `Minimum stay is ${pricing.minNights} nights.` };
   if (n > pricing.maxNights) return { ok: false, error: `For stays over ${pricing.maxNights} nights, please contact us.` };
   if (!Number.isInteger(req.guests) || req.guests < 1 || req.guests > maxGuests)
     return { ok: false, error: `Guests must be between 1 and ${maxGuests}.` };

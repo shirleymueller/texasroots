@@ -4,6 +4,15 @@
 // Items marked [VERIFY] need Shirley's confirmation before launch.
 // ─────────────────────────────────────────────────────────────
 
+// Flip each to true once Shirley confirms the real values below.
+// Until then the site hides them, and booking runs in "request" mode (no card taken).
+export const confirmed = {
+  pricing: false, // nightly rates, cleaning fee, minimum nights
+  times: false, // check-in / check-out times
+  cancellation: false, // cancellation policy text
+  email: false, // public email mailbox exists
+};
+
 export const property = {
   name: 'Texas Roots B&B',
   shortName: 'Texas Roots',
@@ -55,11 +64,9 @@ export const policies = {
     'No refund if you cancel less than 7 days before check-in.',
   ],
   houseRules: [
-    'No smoking anywhere on the property.',
     'Maximum 7 overnight guests.',
     'Pets considered case by case at $50 per pet, per night. Tell us the breed and weight when you book.',
     'Hot tub rules apply: rinse off first, no food, drinks, oils or lotions in the tub, only use the jet buttons, and keep the lid closed when not in use. A minimum $65 charge applies if the tub is left dirty.',
-    'Please be good neighbors and keep outdoor noise down late at night.',
   ],
 };
 

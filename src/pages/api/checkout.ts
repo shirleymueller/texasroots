@@ -3,7 +3,7 @@ import { isAvailable } from '../../lib/availability';
 import { releaseStaleHolds } from '../../lib/bookings';
 import { quote, validateStay } from '../../lib/pricing';
 import { pricing, property } from '../../lib/property';
-import { db, json, siteUrl, stripe } from '../../lib/server';
+import { bookingMode, db, json, siteUrl, stripe } from '../../lib/server';
 
 export const prerender = false;
 
@@ -11,6 +11,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clip = (v: unknown, n: number) => String(v ?? '').trim().slice(0, n);
 
 export const POST: APIRoute = async ({ request }) => {
+  if (bookingMode() !== 'book') return json({ error: 'Online payment isn’t open yet. Please send a booking request instead.' }, 503);
   let body: any;
   try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
 

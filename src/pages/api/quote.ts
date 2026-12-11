@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { isAvailable } from '../../lib/availability';
 import { quote, validateStay } from '../../lib/pricing';
-import { property } from '../../lib/property';
+import { confirmed, property } from '../../lib/property';
 import { json } from '../../lib/server';
 
 export const prerender = false;
@@ -19,5 +19,5 @@ export const POST: APIRoute = async ({ request }) => {
     console.error(e);
     return json({ error: 'We couldn’t check availability right now. Please try again shortly.' }, 503);
   }
-  return json({ available: true, quote: quote(stay) });
+  return json({ available: true, quote: confirmed.pricing ? quote(stay) : null });
 };

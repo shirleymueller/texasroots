@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { confirmed } from './property';
 
 export function env(name: string): string | undefined {
   return (typeof process !== 'undefined' ? process.env[name] : undefined) ?? (import.meta.env as any)[name];
@@ -36,4 +37,13 @@ export function json(data: unknown, status = 200, headers: Record<string, string
 
 export function siteUrl(request: Request): string {
   return env('SITE_URL') || new URL(request.url).origin;
+}
+
+export const hasDb = () => !!(env('SUPABASE_URL') && env('SUPABASE_SERVICE_ROLE_KEY'));
+
+/** Instant booking with payment only when every piece is in place; otherwise "request" mode. */
+export function bookingMode(): 'book' | 'request' {
+  return confirmed.pricing && hasDb() && !!env('STRIPE_SECRET_KEY') && !!env('STRIPE_WEBHOOK_SECRET') && !!env('AIRBNB_ICAL_URL')
+    ? 'book'
+    : 'request';
 }

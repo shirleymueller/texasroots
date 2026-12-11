@@ -1,5 +1,5 @@
 import ical from 'node-ical';
-import { env, db } from './server';
+import { env, db, hasDb } from './server';
 import { nightsBetween, todayCentral } from './pricing';
 
 const chicagoDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' });
@@ -12,7 +12,7 @@ const CACHE_MS = 5 * 60_000;
 export async function airbnbBlockedNights(fresh = false): Promise<Set<string>> {
   if (!fresh && cache && Date.now() - cache.at < CACHE_MS) return cache.nights;
   const url = env('AIRBNB_ICAL_URL');
-  if (!url) throw new Error('Missing environment variable AIRBNB_ICAL_URL');
+  if (!url) return new Set(); // calendar not connected yet: nothing shown as booked
   const res = await fetch(url, { headers: { accept: 'text/calendar' }, signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`Calendar feed returned ${res.status}`);
   const text = await res.text();
@@ -31,7 +31,7 @@ export async function airbnbBlockedNights(fresh = false): Promise<Set<string>> {
 
 /** Nights held by direct bookings (confirmed, or pending checkout that hasn't expired). */
 export async function directBlockedNights(): Promise<Set<string>> {
-  if (import.meta.env.DEV && !env('SUPABASE_URL')) return new Set(); // local preview without a database
+  if (!hasDb()) return new Set(); // no database yet (request mode)
   const { data, error } = await db()
     .from('bookings')
     .select('check_in, check_out, status, hold_expires_at')
@@ -56,3 +56,5 @@ export async function isAvailable(checkIn: string, checkOut: string): Promise<bo
   const blocked = await blockedNights(true); // always re-check live before taking money
   return nightsBetween(checkIn, checkOut).every((n) => !blocked.has(n));
 }
+
+export const calendarConnected = () => !!env('AIRBNB_ICAL_URL');

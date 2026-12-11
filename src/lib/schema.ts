@@ -1,4 +1,4 @@
-import { amenities, pricing, property } from './property';
+import { amenities, confirmed, pricing, property } from './property';
 
 export const lodgingSchema = {
   '@context': 'https://schema.org',
@@ -9,7 +9,7 @@ export const lodgingSchema = {
     'Renovated 1950s farmhouse vacation rental in Fredericksburg, Texas. 3 bedrooms, 2 baths, sleeps 7, with a private hot tub and party barn, a 6-minute walk to Main Street.',
   url: property.domain,
   image: [`${property.domain}/og.jpg`],
-  email: property.email,
+  ...(confirmed.email ? { email: property.email } : {}),
   address: {
     '@type': 'PostalAddress',
     streetAddress: property.address.street,
@@ -18,11 +18,9 @@ export const lodgingSchema = {
     postalCode: property.address.postalCode,
     addressCountry: property.address.country,
   },
-  priceRange: `$${pricing.weeknightRate}–$${pricing.weekendRate} per night`,
+  ...(confirmed.pricing ? { priceRange: `$${pricing.weeknightRate}–$${pricing.weekendRate} per night` } : { priceRange: '$$' }),
   numberOfRooms: property.bedrooms,
   petsAllowed: true,
-  checkinTime: '16:00',
-  checkoutTime: '10:00',
   amenityFeature: amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
   containsPlace: {
     '@type': 'Accommodation',

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { property } from '../lib/property';
+import { confirmed, property } from '../lib/property';
 ---
 <Base title="Privacy Policy | Texas Roots B&B" description="How Texas Roots B&B collects and uses guest information.">
   <article class="wrap prose-tr max-w-3xl pt-10">
@@ -15,6 +15,6 @@ import { property } from '../lib/property';
     <h2>How long we keep it</h2>
     <p>We keep booking records for as long as needed for tax and accounting purposes, then delete them.</p>
     <h2>Your choices</h2>
-    <p>You can ask us to see, correct or delete your information by emailing <a href={`mailto:${property.email}`}>{property.email}</a>.</p>
+    <p>You can ask us to see, correct or delete your information {confirmed.email ? <>by emailing <a href={`mailto:${property.email}`}>{property.email}</a></> : <>through our <a href="/contact">contact page</a></>}.</p>
   </article>
 </Base>

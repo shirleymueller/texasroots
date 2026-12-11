@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
-import { blockedNights } from '../../lib/availability';
-import { json } from '../../lib/server';
-import { pricing, property } from '../../lib/property';
+import { blockedNights, calendarConnected } from '../../lib/availability';
+import { bookingMode, json } from '../../lib/server';
+import { confirmed, pricing, property } from '../../lib/property';
 import { todayCentral } from '../../lib/pricing';
 
 export const prerender = false;
@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
     const today = todayCentral();
     const blocked = [...(await blockedNights())].filter((d) => d >= today).sort();
     return json(
-      { blocked, today, minNights: pricing.minNights, maxNights: pricing.maxNights, maxGuests: property.maxGuests, maxPets: pricing.maxPets },
+      { blocked, today, mode: bookingMode(), calendar: calendarConnected(), showPrices: confirmed.pricing, minNights: confirmed.pricing ? pricing.minNights : 1, maxNights: pricing.maxNights, maxGuests: property.maxGuests, maxPets: pricing.maxPets },
       200,
       { 'cache-control': 'public, max-age=60' },
     );
