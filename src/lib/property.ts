@@ -9,7 +9,7 @@
 export const confirmed = {
   pricing: true, // nightly rates + minimum stays come from AirDNA (src/data/rates.json); cleaning fee from Airbnb via AirDNA
   times: true, // from Airbnb listing: check-in after 3 PM, check-out by 11 AM
-  cancellation: false, // cancellation policy text
+  cancellation: true, // Firm, matching the Airbnb listing (confirmed Dec 11)
   email: true, // public email mailbox exists
 };
 
@@ -58,11 +58,12 @@ export const pricing = {
 };
 
 export const policies = {
-  // [VERIFY] Proposed policy — replace with your own before launch.
+  // Firm policy, matching Texas Roots' Airbnb listing.
   cancellation: [
-    'Full refund if you cancel at least 14 days before check-in.',
-    '50% refund (minus the cleaning fee being kept) if you cancel 7–13 days before check-in.',
-    'No refund if you cancel less than 7 days before check-in.',
+    'Full refund if you cancel at least 30 days before check-in.',
+    'Full refund if you cancel within 24 hours of booking, as long as check-in is at least 7 days away.',
+    'Cancel 7 to 30 days before check-in: 50% of the nightly rate is refunded, plus the cleaning fee and taxes in full.',
+    'Cancel less than 7 days before check-in: the nightly rate is not refunded; the cleaning fee and taxes are refunded.',
   ],
   houseRules: [
     'Maximum 7 overnight guests.',
