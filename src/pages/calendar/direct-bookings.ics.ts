@@ -1,18 +1,18 @@
 import type { APIRoute } from 'astro';
-import { db, env } from '../../lib/server';
+import { db, hasDb } from '../../lib/server';
 import { todayCentral } from '../../lib/pricing';
 import { property } from '../../lib/property';
 
 export const prerender = false;
 
 // Private feed for Airbnb to import: Airbnb → Calendar → Availability → Connect calendars → Import.
-// URL: https://texasrootsfredericksburg.com/calendar/<CALENDAR_EXPORT_TOKEN>.ics
+// URL: https://texasrootsfredericksburg.com/calendar/direct-bookings.ics
+// Only booked date ranges (no guest details) — the same information the public booking calendar shows.
 const icsDate = (d: string) => d.replaceAll('-', '');
 const stamp = () => new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
 
-export const GET: APIRoute = async ({ params }) => {
-  const token = env('CALENDAR_EXPORT_TOKEN');
-  if (!token || token.length < 16 || params.token !== token) return new Response('Not found', { status: 404 });
+export const GET: APIRoute = async () => {
+  if (!hasDb()) return new Response('Unavailable', { status: 503 });
   const { data, error } = await db()
     .from('bookings')
     .select('id, check_in, check_out')
