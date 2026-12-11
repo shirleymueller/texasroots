@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumb, faqSchema } from '../lib/schema';
+import { policies, pricing, property } from '../lib/property';
+
+const faqs = [
+  { q: 'Why should I book direct instead of on Airbnb?', a: 'It is the same house and the same hosts, but booking on our website skips the booking-site guest service fee. You see your full price, including lodging tax, before you pay.' },
+  { q: 'Is it safe to pay on this website?', a: 'Yes. Payments are handled by Stripe, a major card processor. Your card details are entered on Stripe’s secure checkout page and never touch our website.' },
+  { q: 'How many guests can stay?', a: `Up to ${property.maxGuests} guests. There is a king bed, two queen beds and a daybed in the front room.` },
+  { q: 'How far is Texas Roots from Main Street?', a: 'About a 6-minute walk or a 1-minute drive to Main Street in downtown Fredericksburg.' },
+  { q: 'What are check-in and check-out times?', a: `Check-in is ${property.checkInTime} and check-out is ${property.checkOutTime}. We send door code and arrival details a few days before your stay.` },
+  { q: 'Is there a minimum stay?', a: `Yes, ${pricing.minNights} nights.` },
+  { q: 'Are pets allowed?', a: `Pets are considered case by case at $${pricing.petFeePerNight} per pet, per night. Add pets when you book and tell us the breed and weight.` },
+  { q: 'Is there parking?', a: 'Yes, plenty of free on-site parking to the left side of the house, on the right side of the gravel drive.' },
+  { q: 'What taxes are included?', a: `Texas and the City of Fredericksburg require a ${Math.round(pricing.lodgingTaxRate * 100)}% hotel occupancy tax on short-term stays. It is shown in your total before you pay.` },
+  { q: 'Is there a hot tub?', a: 'Yes, a private hot tub in the backyard. Please rinse off first and keep food, drinks, oils and lotions out of the tub. A minimum $65 charge applies if it is left dirty.' },
+  { q: 'Can we host a party or event?', a: 'The party barn is great for a relaxed get-together with your group. If you are planning an event, please contact us before booking.' },
+  { q: 'Do you serve breakfast?', a: 'Texas Roots is a whole-house rental. The kitchen is fully equipped so you can make breakfast on your own schedule, and there are great bakeries and cafés a short walk away.' },
+  { q: 'What is the cancellation policy?', a: policies.cancellation.join(' ') },
+  { q: 'Is there WiFi and a place to work?', a: 'Yes, free WiFi and a small desk in the front room.' },
+];
+---
+<Base
+  title="FAQ | Texas Roots B&B Fredericksburg Vacation Rental"
+  description="Answers about booking Texas Roots B&B direct: guests, pets, parking, check-in, taxes, hot tub rules and cancellation policy."
+  schema={[faqSchema(faqs), breadcrumb([{ name: 'FAQ', path: '/faq' }])]}
+>
+  <section class="wrap max-w-3xl pt-10">
+    <p class="eyebrow">Good to know</p>
+    <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Frequently asked questions</h1>
+    <div class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+      {faqs.map((f) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg">
+            {f.q}
+            <svg class="shrink-0 transition group-open:rotate-45" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <p class="mt-3 leading-relaxed text-ink/80">{f.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="mt-10 text-ink/80">Still have a question? <a href="/contact" class="text-cedar underline">Send us a message</a>.</p>
+  </section>
+</Base>

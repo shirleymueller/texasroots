@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumb } from '../lib/schema';
+
+const sections = [
+  {
+    h: 'Walk to Main Street',
+    intro: 'Texas Roots is about a 6-minute walk from Main Street, so you can leave the car parked all weekend.',
+    items: [
+      { t: 'Shopping & dining on Main Street', d: 'Boutiques, galleries, bakeries, beer gardens and restaurants line the historic district, with plenty of German heritage in the architecture and the menus.' },
+      { t: 'National Museum of the Pacific War', d: 'A nationally recognized museum right in town. Plan at least half a day if you are a history fan.' },
+      { t: 'Marktplatz & the Vereins Kirche', d: 'The town square and its replica of the original 1847 community church host markets and festivals through the year, including Oktoberfest.' },
+      { t: 'Pioneer Museum', d: 'Restored homes and buildings that tell the story of the German settlers who founded Fredericksburg in 1846.' },
+    ],
+  },
+  {
+    h: 'Wine country',
+    intro: 'Fredericksburg sits in the heart of Texas Hill Country wine country, with dozens of wineries and tasting rooms in town and along US-290.',
+    items: [
+      { t: 'Tasting rooms downtown', d: 'Several wineries pour on or near Main Street. Walk from the house and skip the driving.' },
+      { t: 'Wine Road 290', d: 'The stretch of US-290 between Fredericksburg and Johnson City is packed with wineries. Book a driver or a wine tour so everyone can taste.' },
+      { t: 'Reservations', d: 'Many wineries require or prefer reservations, especially on weekends and for groups. Book ahead.' },
+    ],
+  },
+  {
+    h: 'Outdoors & day trips',
+    intro: 'Easy drives from the house.',
+    items: [
+      { t: 'Enchanted Rock State Natural Area', d: 'About 25 minutes north. Hike to the top of the giant pink granite dome for big Hill Country views. Reserve a day pass ahead; it often sells out on weekends.' },
+      { t: 'Cross Mountain Park', d: 'A short climb on the north side of town with a great view over Fredericksburg.' },
+      { t: 'Wildseed Farms', d: 'A few minutes east on US-290. Wildflower fields, a market and a tasting room. Best in spring.' },
+      { t: 'Luckenbach, Texas', d: 'About 15 minutes southeast. The famous dance hall and general store, with live music most days.' },
+      { t: 'LBJ Ranch', d: 'About 20 minutes east near Stonewall. The Lyndon B. Johnson National Historical Park includes the Texas White House.' },
+      { t: 'Lady Bird Johnson Municipal Park', d: 'Golf, walking trails, a creek and playgrounds just south of town.' },
+    ],
+  },
+  {
+    h: 'Back at the house',
+    intro: 'Some of the best nights never leave the backyard.',
+    items: [
+      { t: 'Party barn game night', d: 'Ping pong, the game on the smart TV and bar seating for everyone.' },
+      { t: 'Fire pit & hot tub', d: 'Pick up a bottle on the wine trail and finish the day under the stars.' },
+      { t: 'Family dinner', d: 'The dining table seats eight and the kitchen is fully stocked for cooking in.' },
+    ],
+  },
+];
+---
+<Base
+  title="Things to Do in Fredericksburg, TX | Local Guide · Texas Roots B&B"
+  description="Our local guide to Fredericksburg, Texas: Main Street, Wine Road 290, Enchanted Rock, Luckenbach, museums and more, all close to Texas Roots B&B."
+  schema={breadcrumb([{ name: 'Things to Do', path: '/things-to-do' }])}
+>
+  <section class="wrap max-w-3xl pt-10">
+    <p class="eyebrow">Local guide</p>
+    <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Things to do in Fredericksburg, Texas</h1>
+    <p class="mt-4 text-lg leading-relaxed text-ink/80">Our favorite ways to spend a Hill Country weekend, from the wine trail to Enchanted Rock, all within easy reach of Texas Roots B&amp;B.</p>
+    <p class="mt-2 text-sm text-muted">Hours, reservations and prices change, so check each place before you go.</p>
+  </section>
+
+  {sections.map((s) => (
+    <section class="wrap mt-16 max-w-5xl">
+      <h2 class="text-3xl">{s.h}</h2>
+      <p class="mt-2 max-w-2xl text-ink/80">{s.intro}</p>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        {s.items.map((i) => (<div class="card p-6"><h3 class="text-xl">{i.t}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{i.d}</p></div>))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap mt-20 max-w-5xl">
+    <div class="rounded-3xl bg-cedar p-8 text-white sm:p-12">
+      <h2 class="text-3xl text-white">Make Texas Roots your home base</h2>
+      <p class="mt-3 max-w-xl text-white/85">Walk to Main Street, drive to the wineries, come home to the hot tub. Book direct for the best price.</p>
+      <a href="/book" class="btn mt-6 bg-white text-cedar hover:bg-cream">Check availability</a>
+    </div>
+  </section>
+</Base>

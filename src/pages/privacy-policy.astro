@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { property } from '../lib/property';
+---
+<Base title="Privacy Policy | Texas Roots B&B" description="How Texas Roots B&B collects and uses guest information.">
+  <article class="wrap prose-tr max-w-3xl pt-10">
+    <h1 class="mb-6 text-4xl font-semibold">Privacy policy</h1>
+    <p><em>Last updated December 2026</em></p>
+    <h2>What we collect</h2>
+    <p>When you book or contact us, we collect your name, email, phone number, stay dates, number of guests and pets, and anything you choose to tell us. Card payments are processed by Stripe; we never see or store your full card number.</p>
+    <h2>How we use it</h2>
+    <p>We use your information only to manage your reservation, send booking and arrival details, answer your questions, meet our tax and legal obligations, and keep the property safe. We do not sell your information.</p>
+    <h2>Who we share it with</h2>
+    <p>Service providers that help us run bookings: Stripe (payments), our booking database host, and our email provider. Each handles your data only to provide its service to us. We may also share information when required by law.</p>
+    <h2>How long we keep it</h2>
+    <p>We keep booking records for as long as needed for tax and accounting purposes, then delete them.</p>
+    <h2>Your choices</h2>
+    <p>You can ask us to see, correct or delete your information by emailing <a href={`mailto:${property.email}`}>{property.email}</a>.</p>
+  </article>
+</Base>

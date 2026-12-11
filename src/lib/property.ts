@@ -1,0 +1,83 @@
+// ─────────────────────────────────────────────────────────────
+// ALL PROPERTY FACTS, PRICES AND POLICIES LIVE HERE.
+// Change a number here, commit, and the whole site + checkout update.
+// Items marked [VERIFY] need Shirley's confirmation before launch.
+// ─────────────────────────────────────────────────────────────
+
+export const property = {
+  name: 'Texas Roots B&B',
+  shortName: 'Texas Roots',
+  tagline: 'A 1950s farmhouse a short walk from Main Street',
+  domain: 'https://texasrootsfredericksburg.com',
+  email: 'hello@texasrootsfredericksburg.com', // [VERIFY] public contact address
+  address: {
+    street: '809 E Highway St',
+    city: 'Fredericksburg',
+    region: 'TX',
+    postalCode: '78624',
+    country: 'US',
+  },
+  bedrooms: 3,
+  bathrooms: 2,
+  sqft: 1614,
+  maxGuests: 7,
+  beds: [
+    { room: 'Bedroom 1', bed: 'King bed', note: 'Shiplap walls' },
+    { room: 'Bedroom 2', bed: 'Queen bed' },
+    { room: 'Bedroom 3', bed: 'Queen bed' },
+    { room: 'Front room', bed: 'Daybed', note: 'Plus armchair and a small desk' },
+  ],
+  checkInTime: '4:00 PM', // [VERIFY]
+  checkOutTime: '10:00 AM', // [VERIFY]
+};
+
+export const pricing = {
+  currency: 'usd',
+  weeknightRate: 225, // [VERIFY] Sun–Thu nights, dollars
+  weekendRate: 275, // [VERIFY] Fri & Sat nights, dollars
+  cleaningFee: 125, // [VERIFY] dollars per stay
+  petFeePerNight: 50, // per pet, per night (from Airbnb listing)
+  maxPets: 2, // [VERIFY]
+  minNights: 2, // [VERIFY]
+  maxNights: 28, // stays of 30+ days change the tax rules, keep under 30
+  // Fredericksburg city HOT 7% + Texas state HOT 6% = 13%.
+  // Applied to nightly rate + cleaning + pet fees. Confirm with your CPA.
+  lodgingTaxRate: 0.13,
+  // Optional date overrides, e.g. holidays or Oktoberfest: { '2027-10-01': 350 }
+  nightlyOverrides: {} as Record<string, number>,
+};
+
+export const policies = {
+  // [VERIFY] Proposed policy — replace with your own before launch.
+  cancellation: [
+    'Full refund if you cancel at least 14 days before check-in.',
+    '50% refund (minus the cleaning fee being kept) if you cancel 7–13 days before check-in.',
+    'No refund if you cancel less than 7 days before check-in.',
+  ],
+  houseRules: [
+    'No smoking anywhere on the property.',
+    'Maximum 7 overnight guests.',
+    'Pets considered case by case at $50 per pet, per night. Tell us the breed and weight when you book.',
+    'Hot tub rules apply: rinse off first, no food, drinks, oils or lotions in the tub, only use the jet buttons, and keep the lid closed when not in use. A minimum $65 charge applies if the tub is left dirty.',
+    'Please be good neighbors and keep outdoor noise down late at night.',
+  ],
+};
+
+export const amenities = [
+  'Private hot tub',
+  'Party barn with bar seating and pass-through window',
+  'Ping pong table',
+  'Fire pit',
+  'Cornhole set',
+  'Outdoor seating area',
+  'Fully equipped kitchen',
+  'Stainless steel appliances',
+  'Breakfast bar',
+  'Dining table for 8',
+  'Leather sectional',
+  '3 smart TVs with cable',
+  'Free WiFi',
+  'Work desk',
+  'On-site parking',
+  'Professionally cleaned after every stay',
+];

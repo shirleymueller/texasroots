@@ -1,0 +1,55 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #f6f1e7;
+  --color-sand: #e8dcc6;
+  --color-stone: #d6c8ae;
+  --color-ink: #2b2620;
+  --color-muted: #6b6257;
+  --color-cedar: #7a3e22;
+  --color-cedar-dark: #5f2f19;
+  --color-sage: #66745a;
+  --color-sky: #e6ecea;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display text-ink; font-optical-sizing: auto; letter-spacing: -0.01em; }
+  a { @apply underline-offset-4; }
+  :focus-visible { outline: 2px solid var(--color-cedar); outline-offset: 2px; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition no-underline; }
+@utility btn-primary { @apply btn bg-cedar text-white hover:bg-cedar-dark; }
+@utility btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink/50 bg-white/60; }
+@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-sage; }
+@utility card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(43,38,32,.06),0_8px_24px_rgba(43,38,32,.06)]; }
+@utility field { @apply w-full rounded-xl border border-stone bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-cedar focus:outline-none; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+
+@layer components {
+  .prose-tr p { @apply mb-4 leading-relaxed text-ink/90; }
+  .prose-tr h2 { @apply mt-10 mb-3 text-2xl; }
+  .prose-tr ul { @apply mb-4 list-disc space-y-1.5 pl-5 text-ink/90; }
+
+  /* placeholder photo until real images are added */
+  .ph { @apply relative grid place-items-center overflow-hidden bg-sand text-center text-sm text-muted;
+    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.5), transparent 40%),
+      repeating-linear-gradient(135deg, rgba(122,62,34,.05) 0 2px, transparent 2px 14px); }
+
+  /* calendar */
+  .cal-grid { @apply grid grid-cols-7 gap-y-1 text-center text-sm; }
+  .cal-day { @apply mx-auto grid h-10 w-10 place-items-center rounded-full transition select-none; }
+  .cal-day[data-state='open'] { @apply cursor-pointer hover:bg-sand; }
+  .cal-day[data-state='blocked'] { @apply text-muted/40 line-through cursor-not-allowed; }
+  .cal-day[data-state='past'] { @apply text-muted/30; }
+  .cal-day[data-sel='edge'] { @apply bg-cedar text-white; }
+  .cal-day[data-sel='mid'] { @apply bg-cedar/15 rounded-none; }
+  .cal-day[data-checkout-only] { @apply cursor-pointer text-muted hover:bg-sand; text-decoration: none; }
+}

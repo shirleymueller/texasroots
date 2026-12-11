@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { policies, pricing, property } from '../lib/property';
+---
+<Base title="Terms of Booking | Texas Roots B&B" description="Booking terms, house rules and cancellation policy for Texas Roots B&B in Fredericksburg, TX.">
+  <article class="wrap prose-tr max-w-3xl pt-10">
+    <h1 class="mb-6 text-4xl font-semibold">Terms of booking</h1>
+    <p><em>Last updated December 2026</em></p>
+    <h2>Your reservation</h2>
+    <p>A reservation is confirmed when full payment is received through our secure checkout. The guest who books must stay at the property. Maximum occupancy is {property.maxGuests} overnight guests.</p>
+    <h2>Payment &amp; taxes</h2>
+    <p>Your total includes the nightly rate, cleaning fee, any pet fees and the {Math.round(pricing.lodgingTaxRate * 100)}% Texas and Fredericksburg hotel occupancy tax required on stays under 30 days.</p>
+    <h2>Cancellation</h2>
+    <ul>{policies.cancellation.map((c) => <li>{c}</li>)}</ul>
+    <h2>House rules</h2>
+    <ul>{policies.houseRules.map((c) => <li>{c}</li>)}</ul>
+    <h2>Damage &amp; extra charges</h2>
+    <p>Guests are responsible for damage beyond normal wear and tear and for charges described in the house rules, which may be charged after your stay.</p>
+    <h2>Check-in &amp; check-out</h2>
+    <p>Check-in is {property.checkInTime}. Check-out is {property.checkOutTime}.</p>
+    <h2>Questions</h2>
+    <p>Email <a href={`mailto:${property.email}`}>{property.email}</a>.</p>
+  </article>
+</Base>

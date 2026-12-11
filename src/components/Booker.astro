@@ -1,0 +1,232 @@
+---
+import { pricing, property, policies } from '../lib/property';
+interface Props { mode?: 'compact' | 'full' }
+const { mode = 'compact' } = Astro.props;
+const full = mode === 'full';
+---
+<div data-booker data-mode={mode} class:list={['grid gap-6', full && 'lg:grid-cols-[1fr_400px]']}>
+  <section class="card p-5 sm:p-6" aria-label="Choose your dates">
+    <div class="mb-4 flex items-center justify-between">
+      <button type="button" data-prev class="grid h-10 w-10 place-items-center rounded-full hover:bg-sand disabled:opacity-30" aria-label="Previous month">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <p class="text-sm font-medium text-muted" data-hint aria-live="polite">Select your check-in date</p>
+      <button type="button" data-next class="grid h-10 w-10 place-items-center rounded-full hover:bg-sand" aria-label="Next month">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div data-months class:list={['grid gap-8', full ? 'md:grid-cols-2' : '']}>
+      <p class="py-16 text-center text-sm text-muted">Loading availability…</p>
+    </div>
+    <div class="mt-5 grid grid-cols-2 gap-3 border-t border-ink/10 pt-5">
+      <label class="block"><span class="label">Guests</span>
+        <select data-guests class="field">
+          {Array.from({ length: property.maxGuests }, (_, i) => <option value={i + 1} selected={i === 1}>{i + 1} {i ? 'guests' : 'guest'}</option>)}
+        </select>
+      </label>
+      <label class="block"><span class="label">Pets <span class="font-normal text-muted">(${pricing.petFeePerNight}/night each)</span></span>
+        <select data-pets class="field">
+          {Array.from({ length: pricing.maxPets + 1 }, (_, i) => <option value={i}>{i === 0 ? 'No pets' : `${i} pet${i > 1 ? 's' : ''}`}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="mt-3 flex items-center justify-between text-xs text-muted">
+      <span>{pricing.minNights}-night minimum · up to {property.maxGuests} guests</span>
+      <button type="button" data-clear class="underline hover:text-cedar">Clear dates</button>
+    </div>
+  </section>
+
+  <aside class:list={['card p-5 sm:p-6', full && 'lg:sticky lg:top-24 lg:self-start']} aria-label="Your stay">
+    <p class="eyebrow">Your stay</p>
+    <p class="mt-2 font-display text-2xl" data-range>Pick your dates</p>
+    <div data-quote class="mt-4 hidden">
+      <dl class="space-y-2 text-sm" data-lines></dl>
+      <div class="mt-3 flex items-baseline justify-between border-t border-ink/10 pt-3">
+        <dt class="font-semibold">Total</dt><dd class="font-display text-2xl" data-total></dd>
+      </div>
+      <p class="mt-2 text-xs text-muted">Includes {Math.round(pricing.lodgingTaxRate * 100)}% Texas &amp; Fredericksburg lodging tax. No booking-site service fee.</p>
+    </div>
+    <p data-error role="alert" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800"></p>
+
+    {full ? (
+      <form data-form class="mt-6 hidden space-y-4" novalidate>
+        <div><label class="label" for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" required class="field" /></div>
+        <div><label class="label" for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required class="field" /></div>
+        <div><label class="label" for="b-phone">Mobile phone <span class="font-normal text-muted">(for arrival day)</span></label><input id="b-phone" name="phone" type="tel" autocomplete="tel" class="field" /></div>
+        <div data-petbox class="hidden"><label class="label" for="b-pet">Pet breed &amp; weight</label><input id="b-pet" name="petDetails" class="field" placeholder="e.g. Lab mix, 55 lbs" /></div>
+        <div><label class="label" for="b-notes">Anything we should know? <span class="font-normal text-muted">(optional)</span></label><textarea id="b-notes" name="notes" rows="2" class="field"></textarea></div>
+        <div class="hidden" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <details class="rounded-xl bg-cream px-4 py-3 text-sm">
+          <summary class="cursor-pointer font-medium">House rules &amp; cancellation policy</summary>
+          <p class="mt-3 font-medium">Cancellation</p>
+          <ul class="mt-1 list-disc space-y-1 pl-5 text-muted">{policies.cancellation.map((c) => <li>{c}</li>)}</ul>
+          <p class="mt-3 font-medium">House rules</p>
+          <ul class="mt-1 list-disc space-y-1 pl-5 text-muted">{policies.houseRules.map((c) => <li>{c}</li>)}</ul>
+        </details>
+        <label class="flex items-start gap-3 text-sm"><input type="checkbox" name="agree" class="mt-1 h-4 w-4 accent-cedar" required /> <span>I agree to the house rules, cancellation policy and <a href="/terms" target="_blank" class="underline">terms</a>.</span></label>
+        <button type="submit" class="btn-primary w-full" data-pay>Continue to secure payment</button>
+        <p class="flex items-center justify-center gap-1.5 text-center text-xs text-muted">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Card details are entered on Stripe's secure checkout page
+        </p>
+      </form>
+    ) : (
+      <a href="/book" data-continue class="btn-primary mt-6 w-full">Check availability</a>
+    )}
+  </aside>
+</div>
+
+<script>
+  type Quote = { nights: number; nightly: { date: string; rate: number }[]; lodging: number; cleaning: number; petFee: number; tax: number; total: number };
+  const DAY = 86400000;
+  const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+  const t = (s: string) => Date.parse(s + 'T00:00:00Z');
+  const fmt = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const nice = (s: string) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-booker]')) init(root);
+
+  async function init(root: HTMLElement) {
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const full = root.dataset.mode === 'full';
+    const monthsEl = $('[data-months]'), hint = $('[data-hint]'), rangeEl = $('[data-range]');
+    const quoteEl = $('[data-quote]'), linesEl = $('[data-lines]'), totalEl = $('[data-total]'), errEl = $('[data-error]');
+    const guestsEl = $<HTMLSelectElement>('[data-guests]'), petsEl = $<HTMLSelectElement>('[data-pets]');
+    const form = $<HTMLFormElement>('[data-form]'), cont = $<HTMLAnchorElement>('[data-continue]');
+    const twoUp = () => full && matchMedia('(min-width: 768px)').matches;
+
+    const qs = new URLSearchParams(location.search);
+    let checkIn: string | null = qs.get('checkIn'), checkOut: string | null = qs.get('checkOut');
+    if (qs.get('guests')) guestsEl.value = qs.get('guests')!;
+    if (qs.get('pets')) petsEl.value = qs.get('pets')!;
+
+    let blocked = new Set<string>(), today = iso(Date.now()), minNights = 2;
+    try {
+      const r = await fetch('/api/availability');
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      blocked = new Set(d.blocked); today = d.today; minNights = d.minNights;
+    } catch (e: any) {
+      monthsEl.innerHTML = `<p class="py-16 text-center text-sm text-muted">${e?.message || 'Availability is temporarily unavailable.'} <a class="underline" href="/contact">Contact us</a> and we’ll check for you.</p>`;
+      return;
+    }
+    if (qs.get('cancelled')) showError('Checkout was cancelled. Your dates are below if you’d like to try again.');
+
+    const first = new Date(today + 'T00:00:00Z');
+    let view = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1);
+    if (checkIn && t(checkIn) > view) { const c = new Date(checkIn + 'T00:00:00Z'); view = Date.UTC(c.getUTCFullYear(), c.getUTCMonth(), 1); }
+    const minView = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1);
+
+    const rangeFree = (a: string, b: string) => { for (let x = t(a); x < t(b); x += DAY) if (blocked.has(iso(x))) return false; return true; };
+
+    function render() {
+      const count = twoUp() ? 2 : 1;
+      let html = '';
+      for (let m = 0; m < count; m++) {
+        const d = new Date(view); d.setUTCMonth(d.getUTCMonth() + m);
+        const y = d.getUTCFullYear(), mo = d.getUTCMonth();
+        const startDow = new Date(Date.UTC(y, mo, 1)).getUTCDay();
+        const days = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+        html += `<div><p class="mb-3 text-center font-display text-lg">${MONTHS[mo]} ${y}</p><div class="cal-grid" role="grid">`;
+        html += ['S','M','T','W','T','F','S'].map((w) => `<span class="pb-1 text-xs font-medium text-muted" aria-hidden="true">${w}</span>`).join('');
+        html += '<span></span>'.repeat(startDow);
+        for (let day = 1; day <= days; day++) {
+          const s = iso(Date.UTC(y, mo, day));
+          let state = s < today ? 'past' : blocked.has(s) ? 'blocked' : 'open';
+          let extra = '';
+          // a blocked night can still be a check-out morning
+          if (state === 'blocked' && checkIn && !checkOut && s > checkIn && rangeFree(checkIn, s)) { state = 'open'; extra = ' data-checkout-only'; }
+          let sel = '';
+          if (s === checkIn || s === checkOut) sel = 'edge';
+          else if (checkIn && checkOut && s > checkIn && s < checkOut) sel = 'mid';
+          const label = new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+          html += `<button type="button" class="cal-day" data-day="${s}" data-state="${state}"${sel ? ` data-sel="${sel}"` : ''}${extra} ${state === 'open' ? '' : 'disabled'} aria-label="${label}${state === 'blocked' ? ', unavailable' : ''}" aria-pressed="${!!sel}">${day}</button>`;
+        }
+        html += '</div></div>';
+      }
+      monthsEl.innerHTML = html;
+      ($('[data-prev]') as HTMLButtonElement).disabled = view <= minView;
+      hint.textContent = !checkIn ? 'Select your check-in date' : !checkOut ? 'Now select your check-out date' : `${nightsCount()} nights selected`;
+    }
+    const nightsCount = () => (checkIn && checkOut ? (t(checkOut) - t(checkIn)) / DAY : 0);
+
+    monthsEl.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-day]');
+      if (!b || b.disabled) return;
+      const s = b.dataset.day!;
+      hideError();
+      if (!checkIn || checkOut || s <= checkIn) {
+        if (blocked.has(s)) return;
+        checkIn = s; checkOut = null;
+      } else {
+        if (!rangeFree(checkIn, s)) { showError('Some nights in that range are already booked.'); return; }
+        if ((t(s) - t(checkIn)) / DAY < minNights) { showError(`Minimum stay is ${minNights} nights.`); return; }
+        checkOut = s;
+      }
+      render(); update();
+    });
+    $('[data-prev]').addEventListener('click', () => { const d = new Date(view); d.setUTCMonth(d.getUTCMonth() - 1); view = Math.max(minView, d.getTime()); render(); });
+    $('[data-next]').addEventListener('click', () => { const d = new Date(view); d.setUTCMonth(d.getUTCMonth() + 1); view = d.getTime(); render(); });
+    $('[data-clear]').addEventListener('click', () => { checkIn = checkOut = null; hideError(); render(); update(); });
+    guestsEl.addEventListener('change', update);
+    petsEl.addEventListener('change', update);
+    addEventListener('resize', () => render());
+
+    function showError(m: string) { errEl.textContent = m; errEl.classList.remove('hidden'); }
+    function hideError() { errEl.classList.add('hidden'); }
+
+    let seq = 0;
+    async function update() {
+      const pets = Number(petsEl.value);
+      if (full) root.querySelector('[data-petbox]')?.classList.toggle('hidden', pets === 0);
+      const params = new URLSearchParams({ guests: guestsEl.value, pets: petsEl.value });
+      if (checkIn) params.set('checkIn', checkIn);
+      if (checkOut) params.set('checkOut', checkOut);
+      if (full) history.replaceState(null, '', '?' + params);
+      if (cont) cont.href = '/book?' + params;
+      if (!checkIn || !checkOut) {
+        rangeEl.textContent = checkIn ? `${nice(checkIn)} → ?` : 'Pick your dates';
+        quoteEl.classList.add('hidden'); form?.classList.add('hidden');
+        if (cont) cont.textContent = 'Check availability';
+        return;
+      }
+      rangeEl.textContent = `${nice(checkIn)} → ${nice(checkOut)}`;
+      const my = ++seq;
+      const r = await fetch('/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ checkIn, checkOut, guests: Number(guestsEl.value), pets }) });
+      const d = await r.json().catch(() => ({}));
+      if (my !== seq) return;
+      if (!r.ok) { quoteEl.classList.add('hidden'); form?.classList.add('hidden'); showError(d.error || 'Something went wrong.'); return; }
+      const q: Quote = d.quote;
+      const avg = Math.round(q.lodging / q.nights);
+      const row = (k: string, v: string) => `<div class="flex justify-between"><dt class="text-muted">${k}</dt><dd>${v}</dd></div>`;
+      linesEl.innerHTML = row(`${fmt(avg)} × ${q.nights} nights`, fmt(q.lodging)) + row('Cleaning fee', fmt(q.cleaning)) +
+        (q.petFee ? row(`Pet fee (${pets} × ${q.nights} nights)`, fmt(q.petFee)) : '') + row('Lodging tax', fmt(q.tax));
+      totalEl.textContent = fmt(q.total);
+      quoteEl.classList.remove('hidden');
+      form?.classList.remove('hidden');
+      if (cont) cont.textContent = 'Book these dates';
+    }
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault(); hideError();
+      const fd = new FormData(form);
+      const btn = form.querySelector<HTMLButtonElement>('[data-pay]')!;
+      if (!form.reportValidity()) return;
+      btn.disabled = true; btn.textContent = 'Opening secure checkout…';
+      try {
+        const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+          checkIn, checkOut, guests: Number(guestsEl.value), pets: Number(petsEl.value),
+          name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), petDetails: fd.get('petDetails'),
+          notes: fd.get('notes'), website: fd.get('website'), agree: fd.get('agree') === 'on' }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.url) throw new Error(d.error || 'Something went wrong.');
+        location.href = d.url;
+      } catch (err: any) {
+        showError(err.message); btn.disabled = false; btn.textContent = 'Continue to secure payment';
+      }
+    });
+
+    render(); update();
+  }
+</script>

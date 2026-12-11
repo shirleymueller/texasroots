@@ -1,0 +1,60 @@
+import { amenities, pricing, property } from './property';
+
+export const lodgingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  '@id': `${property.domain}/#lodging`,
+  name: property.name,
+  description:
+    'Renovated 1950s farmhouse vacation rental in Fredericksburg, Texas. 3 bedrooms, 2 baths, sleeps 7, with a private hot tub and party barn, a 6-minute walk to Main Street.',
+  url: property.domain,
+  image: [`${property.domain}/og.jpg`],
+  email: property.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: property.address.street,
+    addressLocality: property.address.city,
+    addressRegion: property.address.region,
+    postalCode: property.address.postalCode,
+    addressCountry: property.address.country,
+  },
+  priceRange: `$${pricing.weeknightRate}–$${pricing.weekendRate} per night`,
+  numberOfRooms: property.bedrooms,
+  petsAllowed: true,
+  checkinTime: '16:00',
+  checkoutTime: '10:00',
+  amenityFeature: amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
+  containsPlace: {
+    '@type': 'Accommodation',
+    name: 'Texas Roots farmhouse',
+    numberOfBedrooms: property.bedrooms,
+    numberOfBathroomsTotal: property.bathrooms,
+    occupancy: { '@type': 'QuantitativeValue', maxValue: property.maxGuests },
+    floorSize: { '@type': 'QuantitativeValue', value: property.sqft, unitCode: 'FTK' },
+  },
+};
+
+export const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${property.domain}/#website`,
+  name: property.name,
+  url: property.domain,
+};
+
+export const breadcrumb = (items: { name: string; path: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...items].map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    item: `${property.domain}${it.path}`,
+  })),
+});
+
+export const faqSchema = (faqs: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});

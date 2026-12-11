@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+
+interface Props { name: string; class?: string; widths?: number[]; sizes?: string; eager?: boolean }
+const { name, class: cls = '', widths = [480, 800, 1200], sizes = '(min-width: 1024px) 50vw, 100vw', eager = false } = Astro.props;
+const p = photo(name);
+---
+{p?.src ? (
+  <Image src={p.src} alt={p.alt} widths={widths} sizes={sizes} format="webp" quality={78}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class={`object-cover ${cls}`} />
+) : (
+  <div class={`ph ${cls}`} role="img" aria-label={p?.alt ?? name}><span class="px-4">{p?.alt ?? name}</span></div>
+)}
