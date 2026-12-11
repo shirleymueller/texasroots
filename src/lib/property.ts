@@ -7,7 +7,7 @@
 // Flip each to true once Shirley confirms the real values below.
 // Until then the site hides them, and booking runs in "request" mode (no card taken).
 export const confirmed = {
-  pricing: false, // nightly rates, cleaning fee, minimum nights
+  pricing: true, // nightly rates + minimum stays come from AirDNA (src/data/rates.json); cleaning fee from Airbnb via AirDNA
   times: false, // check-in / check-out times
   cancellation: false, // cancellation policy text
   email: true, // public email mailbox exists
@@ -42,12 +42,13 @@ export const property = {
 
 export const pricing = {
   currency: 'usd',
-  weeknightRate: 225, // [VERIFY] Sun–Thu nights, dollars
-  weekendRate: 275, // [VERIFY] Fri & Sat nights, dollars
-  cleaningFee: 125, // [VERIFY] dollars per stay
+  // Fallbacks only. Real nightly prices, minimum stays and the cleaning fee come from AirDNA (src/data/rates.json).
+  weeknightRate: 225,
+  weekendRate: 275,
+  cleaningFee: 235,
   petFeePerNight: 50, // per pet, per night (from Airbnb listing)
   maxPets: 2, // [VERIFY]
-  minNights: 2, // [VERIFY]
+  minNights: 1, // fallback; AirDNA sets the minimum stay per check-in date
   maxNights: 28, // stays of 30+ days change the tax rules, keep under 30
   // Fredericksburg city HOT 7% + Texas state HOT 6% = 13%.
   // Applied to nightly rate + cleaning + pet fees. Confirm with your CPA.

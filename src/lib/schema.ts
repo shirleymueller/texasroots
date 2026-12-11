@@ -1,4 +1,6 @@
-import { amenities, confirmed, pricing, property } from './property';
+import { amenities, confirmed, property } from './property';
+import { priceRangeCents } from './pricing';
+const range = priceRangeCents();
 
 export const lodgingSchema = {
   '@context': 'https://schema.org',
@@ -18,7 +20,7 @@ export const lodgingSchema = {
     postalCode: property.address.postalCode,
     addressCountry: property.address.country,
   },
-  ...(confirmed.pricing ? { priceRange: `$${pricing.weeknightRate}–$${pricing.weekendRate} per night` } : { priceRange: '$$' }),
+  priceRange: confirmed.pricing && range ? `$${Math.round(range.min / 100)}–$${Math.round(range.max / 100)} per night` : '$$',
   numberOfRooms: property.bedrooms,
   petsAllowed: true,
   amenityFeature: amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),

@@ -1,4 +1,18 @@
 import { confirmed, pricing } from './property';
+import rates from '../data/rates.json';
+
+// Nightly prices and minimum stays come from AirDNA Adapt, refreshed daily into src/data/rates.json.
+type RateFile = { updated: string; cleaningFeeCents: number; nights: Record<string, [number, number]> };
+const airdna = rates as RateFile;
+export const ratesUpdated = airdna.updated;
+export const cleaningFeeCents = () => airdna.cleaningFeeCents ?? Math.round(pricing.cleaningFee * 100);
+export const nightRate = (d: string) => airdna.nights[d]?.[0] ?? null; // cents
+export const minStayFor = (checkIn: string) => airdna.nights[checkIn]?.[1] ?? pricing.minNights;
+export function priceRangeCents(days = 365) {
+  const today = todayCentral();
+  const vals = Object.entries(airdna.nights).filter(([d]) => d >= today).slice(0, days).map(([, v]) => v[0]);
+  return vals.length ? { min: Math.min(...vals), max: Math.max(...vals) } : null;
+}
 
 const DAY = 86_400_000;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -28,11 +42,12 @@ export function todayCentral(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
 }
 
+/** Nightly rate in cents (AirDNA's price for that night). */
 export function rateFor(night: string): number {
-  const override = pricing.nightlyOverrides[night];
-  if (override) return override;
-  const dow = new Date(night + 'T00:00:00Z').getUTCDay(); // 5 = Fri, 6 = Sat
-  return dow === 5 || dow === 6 ? pricing.weekendRate : pricing.weeknightRate;
+  const c = nightRate(night);
+  if (c !== null) return c;
+  const dow = new Date(night + 'T00:00:00Z').getUTCDay(); // fallback only; validateStay blocks dates without a rate
+  return Math.round((dow === 5 || dow === 6 ? pricing.weekendRate : pricing.weeknightRate) * 100);
 }
 
 export interface StayRequest {
@@ -64,7 +79,10 @@ export function validateStay(req: StayRequest, maxGuests: number): Validation {
   if (a < today) return { ok: false, error: 'Check-in can’t be in the past.' };
   if (a > today + 540 * DAY) return { ok: false, error: 'We take bookings up to 18 months out.' };
   const n = (b - a) / DAY;
-  if (confirmed.pricing && n < pricing.minNights) return { ok: false, error: `Minimum stay is ${pricing.minNights} nights.` };
+  const minStay = minStayFor(req.checkIn);
+  if (confirmed.pricing && n < minStay) return { ok: false, error: `Minimum stay for that check-in date is ${minStay} nights.` };
+  if (confirmed.pricing && nightsBetween(req.checkIn, req.checkOut).some((d) => nightRate(d) === null))
+    return { ok: false, error: 'Those dates aren’t open for booking yet. Please contact us.' };
   if (n > pricing.maxNights) return { ok: false, error: `For stays over ${pricing.maxNights} nights, please contact us.` };
   if (!Number.isInteger(req.guests) || req.guests < 1 || req.guests > maxGuests)
     return { ok: false, error: `Guests must be between 1 and ${maxGuests}.` };
@@ -76,9 +94,9 @@ export function validateStay(req: StayRequest, maxGuests: number): Validation {
 /** All money math in cents, on the server only. The browser never sends a price. */
 export function quote(req: StayRequest): Quote {
   const nights = nightsBetween(req.checkIn, req.checkOut);
-  const nightly = nights.map((date) => ({ date, rate: rateFor(date) }));
-  const lodging = nightly.reduce((s, n) => s + Math.round(n.rate * 100), 0);
-  const cleaning = Math.round(pricing.cleaningFee * 100);
+  const nightly = nights.map((date) => ({ date, rate: rateFor(date) / 100 }));
+  const lodging = nights.reduce((s, d) => s + rateFor(d), 0);
+  const cleaning = cleaningFeeCents();
   const petFee = Math.round(pricing.petFeePerNight * 100) * req.pets * nights.length;
   const taxableSubtotal = lodging + cleaning + petFee;
   const tax = Math.round(taxableSubtotal * pricing.lodgingTaxRate);

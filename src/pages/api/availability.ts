@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
     const today = todayCentral();
     const blocked = [...(await blockedNights())].filter((d) => d >= today).sort();
     return json(
-      { blocked, today, mode: bookingMode(), calendar: calendarConnected(), showPrices: confirmed.pricing, minNights: confirmed.pricing ? pricing.minNights : 1, maxNights: pricing.maxNights, maxGuests: property.maxGuests, maxPets: pricing.maxPets },
+      { blocked, today, mode: bookingMode(), calendar: calendarConnected(), showPrices: confirmed.pricing, minNights: 1, maxNights: pricing.maxNights, maxGuests: property.maxGuests, maxPets: pricing.maxPets },
       200,
       { 'cache-control': 'public, max-age=60' },
     );
