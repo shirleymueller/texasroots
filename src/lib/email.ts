@@ -21,7 +21,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const nice = (d: string) =>
   new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-async function send(to: string, subject: string, html: string, replyTo?: string) {
+async function send(to: string | string[], subject: string, html: string, replyTo?: string) {
   const key = env('RESEND_API_KEY');
   if (!key) {
     console.warn('RESEND_API_KEY not set; email skipped:', subject);
@@ -31,7 +31,7 @@ async function send(to: string, subject: string, html: string, replyTo?: string)
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    body: JSON.stringify({ from, to: Array.isArray(to) ? to : [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
   if (!res.ok) console.error('Email failed', res.status, await res.text());
 }
@@ -59,9 +59,10 @@ export async function sendBookingEmails(b: BookingRow) {
   const ownerHtml = shell(`<p><strong>New direct booking</strong></p>${table(b)}
 <p>Guest: ${esc(b.guest_name)} · ${esc(b.guest_email)}${b.guest_phone ? ' · ' + esc(b.guest_phone) : ''}</p>
 ${b.pet_details ? `<p>Pet details: ${esc(b.pet_details)}</p>` : ''}${b.notes ? `<p>Notes: ${esc(b.notes)}</p>` : ''}
-<p style="color:#7a3e22"><strong>Check that Airbnb has imported this booking</strong> (Airbnb → Calendar → Availability → Connect calendars). If not, block these dates on Airbnb by hand.</p>`);
+<p style="color:#7a3e22"><strong>${esc(property.manager.company)}:</strong> please block these dates on Airbnb now (Airbnb only picks up website bookings every few hours), then reach out to the guest by email or text with arrival details and the door code before check-in. This guest booked on the website, so there is no Airbnb message thread.</p>
+<p style="font-size:14px;color:#6b6257">Paid in full on the website (not through Airbnb). Refunds and any damage charges go through the owners, not Airbnb.</p>`);
   await Promise.all([
     send(b.guest_email, `You're booked at ${property.name} · ${nice(b.check_in)}`, guestHtml, owner),
-    send(owner, `New direct booking: ${nice(b.check_in)} – ${nice(b.check_out)} (${b.guest_name})`, ownerHtml, b.guest_email),
+    send([owner, property.manager.email], `New direct booking: ${nice(b.check_in)} – ${nice(b.check_out)} (${b.guest_name})`, ownerHtml, b.guest_email),
   ]);
 }

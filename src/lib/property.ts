@@ -19,6 +19,8 @@ export const property = {
   tagline: 'A 1950s farmhouse a short walk from Main Street',
   domain: 'https://texasrootsfredericksburg.com',
   email: 'texassunshineproperties@gmail.com', // public contact (confirmed by Shirley Dec 11)
+  // Property manager: copied on every new direct booking (never shown on the site)
+  manager: { name: 'Rachel Martinez', company: 'Racen Property Management', email: 'rmartinez@racenfbgtx.com' },
   address: {
     street: '809 E Highway St',
     city: 'Fredericksburg',
