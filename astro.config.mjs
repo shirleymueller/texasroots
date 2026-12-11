@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   output: 'static', // pages are pre-built; booking endpoints opt out with `prerender = false`
   adapter: netlify({ imageCDN: false }), // images optimized at build, served from our own /static path
-  build: { assets: 'static', inlineStylesheets: 'auto' },
+  build: { assets: 'static', inlineStylesheets: 'auto', format: 'file' }, // /faq serves faq.html directly (no redirect to /faq/)
   scopedStyleStrategy: 'class',
   devToolbar: { enabled: false },
   compressHTML: true,
