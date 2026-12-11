@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Booker from '../components/Booker.astro';
-import { photos } from '../lib/photos';
+import { gallery } from '../lib/photos';
 import { amenities, confirmed, policies, pricing, property } from '../lib/property';
 import { breadcrumb, lodgingSchema } from '../lib/schema';
 ---
@@ -19,7 +19,7 @@ import { breadcrumb, lodgingSchema } from '../lib/schema';
 
   <section class="wrap mt-8" aria-label="Photo gallery">
     <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
-      {photos.map((p, i) => (
+      {gallery.map((p, i) => (
         <Photo name={p.name} eager={i === 0}
           class={i === 0 ? 'col-span-2 row-span-2 aspect-square w-full rounded-2xl md:aspect-auto md:h-full' : 'aspect-[4/3] w-full rounded-2xl'}
           sizes={i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 25vw, 50vw'} />

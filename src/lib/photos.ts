@@ -40,3 +40,10 @@ function find(name: string): ImageMetadata | null {
 export const photos = shots.map((s) => ({ ...s, src: find(s.name) }));
 export const photo = (name: string) => photos.find((p) => p.name === name)!;
 export const hasPhotos = photos.some((p) => p.src);
+
+/** Curated gallery: only the strongest shots, best first (Shirley, Dec 11: no living-room photo). */
+export const galleryNames = [
+  'party-barn', 'exterior', 'hot-tub', 'fire-pit', 'barn-inside', 'backyard', 'patio',
+  'front-room', 'kitchen', 'dining', 'bedroom-king', 'bedroom-queen-1', 'bathroom-2',
+];
+export const gallery = galleryNames.map(photo);
