@@ -1,18 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import HeroSlideshow from '../components/HeroSlideshow.astro';
 import { lodgingSchema, websiteSchema } from '../lib/schema';
 import { confirmed, property, pricing } from '../lib/property';
 
 const highlights = [
-  { t: 'Private hot tub', d: 'Soak under Hill Country stars after a day on the wine trail.' },
-  { t: 'Party barn', d: 'Bar tables, a pass-through window, smart TV and ping pong out back.' },
-  { t: 'Walk to Main Street', d: 'About 6 minutes on foot to shops, restaurants and tasting rooms.' },
-  { t: 'Room for 7', d: 'King bed, two queens and a daybed across 1,614 renovated square feet.' },
+  { t: 'Private hot tub', d: 'Soak under Hill Country stars after a day on the wine trail.', img: 'hot-tub' },
+  { t: 'The party barn', d: 'Barrel bar tables, a pass-through window, smart TV and ping pong.', img: 'barn-inside' },
+  { t: 'Fire pit nights', d: 'Adirondack chairs around the fire under the pecan trees.', img: 'fire-pit' },
+  { t: 'Walk to Main Street', d: 'About 6 minutes on foot to shops, restaurants and tasting rooms.', img: 'front-porch' },
 ];
 const nearby = [
   { t: 'Main Street', d: '6-minute walk' },
-  { t: 'Wine Road 290', d: 'Wineries start minutes east of town' },
+  { t: 'Wine Road 290', d: 'Wineries minutes east of town' },
   { t: 'Enchanted Rock', d: 'About 25 minutes north' },
   { t: 'Luckenbach', d: 'About 15 minutes southeast' },
 ];
@@ -22,88 +23,101 @@ const nearby = [
   description="Book Texas Roots B&B direct in Fredericksburg, TX. Hill Country vacation home near the wine trail, Main Street, and Enchanted Rock. Save by booking direct."
   schema={[lodgingSchema, websiteSchema]}
 >
-  <section class="relative">
-    <div class="wrap grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.05fr_1fr]">
-      <div>
-        <p class="eyebrow">Fredericksburg, Texas · Hill Country</p>
-        <h1 class="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">Texas Roots B&amp;B – Fredericksburg Hill Country Stay</h1>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink/80">
-          A renovated 1950s farmhouse with a private hot tub, a party barn and room for {property.maxGuests}, just a short walk from Main Street. Book direct and skip the booking-site fees.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/book" class="btn-primary">Check Availability &amp; Book Direct</a>
-          <a href="/property" class="btn-ghost">Tour the House</a>
-        </div>
-        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          <li>3 bedrooms · 2 baths</li><li>Sleeps {property.maxGuests}</li><li>Pet friendly (ask us)</li><li>Book direct</li>
-        </ul>
-      </div>
-      <div class="grid grid-cols-5 grid-rows-2 gap-3">
-        <Photo name="exterior" eager class="col-span-5 row-span-1 aspect-[16/10] w-full rounded-3xl sm:col-span-3 sm:row-span-2 sm:aspect-auto sm:h-full" sizes="(min-width:1024px) 30vw, 100vw" />
-        <Photo name="hot-tub" class="hidden aspect-square w-full rounded-3xl sm:col-span-2 sm:block" widths={[400, 700]} sizes="20vw" />
-        <Photo name="party-barn" class="hidden aspect-square w-full rounded-3xl sm:col-span-2 sm:block" widths={[400, 700]} sizes="20vw" />
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-cedar text-white">
-    <div class="wrap flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
-      <p class="font-display text-xl sm:text-2xl">Book direct &amp; save: no booking-site service fee.</p>
-      <a href="/book" class="btn bg-white text-cedar hover:bg-cream">See open dates</a>
-    </div>
-  </section>
-
-  <section class="wrap py-20">
-    <div class="max-w-2xl">
-      <p class="eyebrow">Why guests love it</p>
-      <h2 class="mt-3 text-3xl sm:text-4xl">A Hill Country B&amp;B made for getting together</h2>
-      <p class="mt-4 text-lg leading-relaxed text-ink/80">
-        Texas Roots blends modern farmhouse comfort with rustic Texas character. Cook a family dinner for eight, gather in the party barn for ping pong and the game on TV, then end the night around the fire pit or in the hot tub.
+  <!-- Hero: full-bleed slideshow -->
+  <section class="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-walnut text-cream md:items-center">
+    <HeroSlideshow names={['party-barn', 'exterior', 'fire-pit', 'back-patio', 'barn-inside', 'hot-tub', 'living-room']} />
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(29,24,19,.88)_0%,rgba(29,24,19,.62)_45%,rgba(29,24,19,.15)_100%)] max-md:bg-[linear-gradient(0deg,rgba(29,24,19,.92)_10%,rgba(29,24,19,.55)_60%,rgba(29,24,19,.25)_100%)]"></div>
+    <div class="wrap relative z-10 py-14 md:py-24">
+      <p class="eyebrow !text-gold">Fredericksburg, Texas · Hill Country</p>
+      <h1 class="western mt-4 max-w-3xl text-[2.6rem] leading-[1.05] !text-cream sm:text-6xl lg:text-7xl">
+        Texas Roots B&amp;B <span class="block text-gold text-[0.55em] leading-tight mt-3 font-display font-bold tracking-normal">– Fredericksburg Hill Country Stay</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream/90">
+        A 1950s farmhouse with a private hot tub, a party barn and room for {property.maxGuests}, a short walk from Main Street. Book direct and skip the booking-site fees.
       </p>
-    </div>
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {highlights.map((h) => (
-        <div class="card p-6"><h3 class="text-xl">{h.t}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{h.d}</p></div>
-      ))}
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/book" class="btn-gold">Check Availability &amp; Book Direct</a>
+        <a href="/property" class="btn-ghost-light">Tour the House</a>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-cream/80">
+        <li>★ 3 bedrooms · 2 baths</li><li>★ Sleeps {property.maxGuests}</li><li>★ Pets welcome (ask us)</li>
+      </ul>
     </div>
   </section>
 
-  <section class="bg-sand/60 py-20">
+  <!-- Book direct band -->
+  <section class="border-y-2 border-gold/50 bg-rust text-cream">
+    <div class="wrap flex flex-col items-start justify-between gap-4 py-5 sm:flex-row sm:items-center">
+      <p class="western text-xl sm:text-2xl">Book direct &amp; save. No booking-site fee.</p>
+      <a href="/book" class="btn bg-cream text-rust hover:bg-white">See open dates</a>
+    </div>
+  </section>
+
+  <!-- Why guests love it -->
+  <section class="parchment py-20">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Why guests love it</p>
+        <h2 class="western mt-3 text-4xl sm:text-5xl">A Hill Country B&amp;B made for getting together</h2>
+        <p class="star-rule mx-auto mt-5 max-w-xs">★</p>
+        <p class="mt-5 text-lg leading-relaxed text-ink/80">
+          Texas Roots mixes farmhouse comfort with honest Texas character. Cook a family dinner for eight, gather in the party barn for ping pong and the game on TV, then end the night around the fire pit or in the hot tub.
+        </p>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {highlights.map((h) => (
+          <div class="card overflow-hidden">
+            <Photo name={h.img} class="aspect-[4/3] w-full" widths={[400, 700]} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
+            <div class="p-5"><h3 class="text-xl">{h.t}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{h.d}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The house -->
+  <section class="wood py-20">
     <div class="wrap grid items-center gap-12 lg:grid-cols-2">
-      <Photo name="living-room" class="aspect-[4/3] w-full rounded-3xl" />
+      <div class="grid grid-cols-2 gap-3">
+        <Photo name="living-room" class="col-span-2 aspect-[16/10] w-full rounded-lg ring-1 ring-gold/30" />
+        <Photo name="kitchen" class="aspect-[4/3] w-full rounded-lg ring-1 ring-gold/30" widths={[400, 700]} sizes="25vw" />
+        <Photo name="bedroom-king" class="aspect-[4/3] w-full rounded-lg ring-1 ring-gold/30" widths={[400, 700]} sizes="25vw" />
+      </div>
       <div>
         <p class="eyebrow">The house</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl">Your wine country stay in Fredericksburg</h2>
-        <p class="mt-4 leading-relaxed text-ink/80">
+        <h2 class="western mt-3 text-4xl">Your wine country stay in Fredericksburg</h2>
+        <p class="mt-5 leading-relaxed text-cream/85">
           Three bedrooms (a king with shiplap walls and two queens), a front room with a daybed and desk, a fully equipped kitchen with a breakfast bar, and a leather sectional in front of the smart TV. Professionally cleaned and sanitized after every stay.
         </p>
-        <a href="/property" class="btn-ghost mt-6">See photos &amp; amenities</a>
+        <a href="/property" class="btn-ghost-light mt-7">See photos &amp; amenities</a>
       </div>
     </div>
   </section>
 
+  <!-- Location -->
   <section class="wrap py-20">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <div class="max-w-xl">
         <p class="eyebrow">Location</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl">Close to everything Fredericksburg</h2>
+        <h2 class="western mt-3 text-4xl">Close to everything Fredericksburg</h2>
         <p class="mt-4 leading-relaxed text-ink/80">Park once and walk to Main Street's shops, restaurants and museums. Wineries, Enchanted Rock and Luckenbach are an easy drive.</p>
       </div>
       <a href="/things-to-do" class="btn-ghost">Our local guide</a>
     </div>
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {nearby.map((n) => (<div class="rounded-2xl border border-ink/10 p-5"><p class="font-display text-lg">{n.t}</p><p class="mt-1 text-sm text-muted">{n.d}</p></div>))}
+      {nearby.map((n) => (<div class="card p-5"><p class="font-display text-xl font-bold">★ {n.t}</p><p class="mt-1 text-sm text-muted">{n.d}</p></div>))}
     </div>
   </section>
 
+  <!-- Closing CTA -->
   <section class="wrap">
-    <div class="card overflow-hidden md:grid md:grid-cols-2">
-      <Photo name="fire-pit" class="aspect-[4/3] h-full w-full md:aspect-auto" />
+    <div class="wood overflow-hidden rounded-lg ring-2 ring-gold/40 md:grid md:grid-cols-2">
+      <Photo name="backyard" class="aspect-[4/3] h-full w-full md:aspect-auto" />
       <div class="p-8 sm:p-12">
         <p class="eyebrow">Book direct</p>
-        <h2 class="mt-3 text-3xl">Same house. Same hosts. No booking-site fee.</h2>
-        <p class="mt-4 leading-relaxed text-ink/80">See live availability, {confirmed.pricing ? `get your exact total with tax up front, and pay securely by card. Rates from $${pricing.weeknightRate}/night.` : 'pick your dates, and get your total with tax confirmed by email. No booking-site fee.'}</p>
-        <a href="/book" class="btn-primary mt-6">Book Texas Roots Direct</a>
+        <h2 class="western mt-3 text-4xl">Same house. Same hosts. No booking-site fee.</h2>
+        <p class="mt-4 leading-relaxed text-cream/85">{confirmed.pricing ? `See live availability, get your exact total with tax up front, and pay securely by card. Rates from $${pricing.weeknightRate}/night.` : 'Pick your dates and send a request. We confirm availability and your total, tax included, by email.'}</p>
+        <a href="/book" class="btn-gold mt-7">Book Texas Roots Direct</a>
       </div>
     </div>
   </section>

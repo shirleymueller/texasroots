@@ -20,7 +20,7 @@ export const shots: { name: string; alt: string }[] = [
   { name: 'party-barn', alt: 'Texas Roots party barn with barrel bar tables and ping pong' },
   { name: 'barn-inside', alt: 'Inside the party barn: barrel tables, bar stools and Texas decor' },
   { name: 'fire-pit', alt: 'Fire pit surrounded by white Adirondack chairs under pecan trees' },
-  { name: 'backyard', alt: 'Backyard with fire pit seating next to the party barn' },
+  { name: 'backyard', alt: 'Backyard with the fire pit circle, Adirondack chairs and the Texas Roots party barn' },
   { name: 'ping-pong', alt: 'Covered ping pong table looking out to the fire pit' },
   { name: 'patio', alt: 'Shaded patio seating outside the French doors' },
   { name: 'front-porch', alt: 'Front porch seating at the yellow farmhouse' },

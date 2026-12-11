@@ -1,55 +1,89 @@
-@import '@fontsource-variable/fraunces';
+@import '@fontsource/rye/400.css';
+@import '@fontsource/zilla-slab/600.css';
+@import '@fontsource/zilla-slab/700.css';
 @import '@fontsource-variable/inter';
 @import 'tailwindcss';
 
 @theme {
-  --color-cream: #f7f1e5;
-  --color-sand: #efe5d1;
-  --color-stone: #d6c8ae;
-  --color-ink: #1c1c24;
-  --color-muted: #6b6257;
-  --color-cedar: #8a5a26;
-  --color-cedar-dark: #1c1c24;
-  --color-sage: #66745a;
-  --color-sky: #e6ecea;
-  --font-display: 'Fraunces Variable', Georgia, serif;
+  /* Rustic western palette pulled from the logo badge, barn wood and Hill Country limestone */
+  --color-cream: #f4ead7;      /* parchment */
+  --color-sand: #e9dcc2;       /* limestone */
+  --color-stone: #cdb894;
+  --color-ink: #1d1813;        /* near-black, warm */
+  --color-walnut: #2b2017;     /* dark wood */
+  --color-saddle: #4a3422;     /* mid wood */
+  --color-muted: #6e5d4b;
+  --color-cedar: #9a6230;      /* saddle-leather accent (buttons on light) */
+  --color-cedar-dark: #7a4a20;
+  --color-gold: #c99b5f;       /* logo gold */
+  --color-rust: #9b3b26;       /* Texas red, used sparingly */
+  --color-sage: #6b6a3f;
+  --font-western: 'Rye', 'Zilla Slab', Georgia, serif;
+  --font-display: 'Zilla Slab', Georgia, serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { @apply bg-cream text-ink font-sans antialiased; }
-  h1, h2, h3 { @apply font-display text-ink; font-optical-sizing: auto; letter-spacing: -0.01em; }
+  h1, h2, h3 { @apply font-display font-bold text-ink; letter-spacing: -0.005em; }
   a { @apply underline-offset-4; }
-  :focus-visible { outline: 2px solid var(--color-cedar); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition no-underline; }
-@utility btn-primary { @apply btn bg-cedar text-white hover:bg-cedar-dark; }
-@utility btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink/50 bg-white/60; }
-@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-sage; }
-@utility card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(43,38,32,.06),0_8px_24px_rgba(43,38,32,.06)]; }
-@utility field { @apply w-full rounded-xl border border-stone bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-cedar focus:outline-none; }
-@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+@utility western { font-family: var(--font-western); font-weight: 400; letter-spacing: 0.01em; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-semibold uppercase tracking-wider transition no-underline; font-size: 0.95rem; }
+@utility btn-primary { @apply btn bg-cedar text-cream shadow-[inset_0_-2px_0_rgba(0,0,0,.25)] hover:bg-cedar-dark; }
+@utility btn-gold { @apply btn bg-gold text-ink shadow-[inset_0_-2px_0_rgba(0,0,0,.2)] hover:bg-[#d8ad72]; }
+@utility btn-ghost { @apply btn border-2 border-ink/25 text-ink hover:border-ink/60 bg-transparent; }
+@utility btn-ghost-light { @apply btn border-2 border-cream/50 text-cream hover:border-cream bg-transparent; }
+@utility eyebrow { @apply text-xs font-bold uppercase tracking-[0.25em] text-cedar; }
+@utility card { @apply rounded-lg bg-[#fbf6ec] border border-stone/60 shadow-[0_1px_0_rgba(43,32,23,.05),0_10px_24px_-12px_rgba(43,32,23,.25)]; }
+@utility field { @apply w-full rounded-md border border-stone bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-cedar focus:outline-none; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-ink; }
 
 @layer components {
+  /* Dark barn-wood planks */
+  .wood {
+    background-color: var(--color-walnut);
+    background-image:
+      repeating-linear-gradient(180deg, rgba(0,0,0,.22) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 9px, rgba(0,0,0,.03) 9px 11px, transparent 11px 23px),
+      linear-gradient(180deg, rgba(255,255,255,.025), rgba(0,0,0,.12));
+    color: var(--color-cream);
+  }
+  .wood h1, .wood h2, .wood h3 { color: var(--color-cream); }
+  .wood .eyebrow { color: var(--color-gold); }
+  /* Parchment with faint grain */
+  .parchment {
+    background-color: var(--color-sand);
+    background-image: radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.45), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(74,52,34,.025) 0 1px, transparent 1px 4px);
+  }
+  /* ★ divider */
+  .star-rule { @apply flex items-center gap-4 text-gold; }
+  .star-rule::before, .star-rule::after { content: ''; @apply h-px flex-1 bg-current opacity-50; }
+
   .prose-tr p { @apply mb-4 leading-relaxed text-ink/90; }
-  .prose-tr h2 { @apply mt-10 mb-3 text-2xl; }
+  .prose-tr h2 { @apply mt-10 mb-3 text-3xl; }
   .prose-tr ul { @apply mb-4 list-disc space-y-1.5 pl-5 text-ink/90; }
 
-  /* placeholder photo until real images are added */
-  .ph { @apply relative grid place-items-center overflow-hidden bg-sand text-center text-sm text-muted;
-    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.5), transparent 40%),
-      repeating-linear-gradient(135deg, rgba(122,62,34,.05) 0 2px, transparent 2px 14px); }
+  .ph { @apply relative grid place-items-center overflow-hidden bg-sand text-center text-sm text-muted; }
+
+  /* hero slideshow */
+  .slide { @apply absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-[1600ms] ease-in-out; }
+  .slide[data-active] { @apply opacity-100; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 
   /* calendar */
   .cal-grid { @apply grid grid-cols-7 gap-y-1 text-center text-sm; }
-  .cal-day { @apply mx-auto grid h-10 w-10 place-items-center rounded-full transition select-none; }
+  .cal-day { @apply mx-auto grid h-10 w-10 place-items-center rounded-md transition select-none; }
   .cal-day[data-state='open'] { @apply cursor-pointer hover:bg-sand; }
   .cal-day[data-state='blocked'] { @apply text-muted/40 line-through cursor-not-allowed; }
   .cal-day[data-state='past'] { @apply text-muted/30; }
-  .cal-day[data-sel='edge'] { @apply bg-cedar text-white; }
+  .cal-day[data-sel='edge'] { @apply bg-cedar text-cream hover:bg-cedar; }
   .cal-day[data-sel='mid'] { @apply bg-cedar/15 rounded-none; }
   .cal-day[data-checkout-only] { @apply cursor-pointer text-muted hover:bg-sand; text-decoration: none; }
 }

@@ -1,0 +1,57 @@
+---
+import { getImage } from 'astro:assets';
+import { photo } from '../lib/photos';
+
+interface Props { names: string[]; interval?: number }
+const { names, interval = 6000 } = Astro.props;
+const slides = await Promise.all(
+  names
+    .map((n) => photo(n))
+    .filter((p) => p?.src)
+    .map(async (p, i) => {
+      const widths = [640, 1024, 1600, 2000];
+      const imgs = await Promise.all(widths.map((w) => getImage({ src: p.src!, width: w, format: 'webp', quality: 74 })));
+      return { alt: p.alt, src: imgs[1].src, srcset: imgs.map((im, k) => `${im.src} ${widths[k]}w`).join(', '), eager: i === 0 };
+    }),
+);
+---
+<div class="absolute inset-0 overflow-hidden" data-slideshow data-interval={interval} aria-roledescription="carousel" aria-label="Photos of Texas Roots">
+  {slides.map((s, i) => (
+    <img
+      class="slide"
+      data-active={i === 0 ? '' : undefined}
+      src={i === 0 ? s.src : undefined}
+      srcset={i === 0 ? s.srcset : undefined}
+      data-src={s.src}
+      data-srcset={s.srcset}
+      sizes="100vw"
+      alt={i === 0 ? s.alt : ''}
+      aria-hidden={i === 0 ? undefined : 'true'}
+      loading={i === 0 ? 'eager' : 'lazy'}
+      fetchpriority={i === 0 ? 'high' : 'low'}
+      decoding="async"
+      width="2000"
+      height="1333"
+    />
+  ))}
+</div>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-slideshow]')) {
+    const imgs = [...el.querySelectorAll<HTMLImageElement>('img')];
+    if (imgs.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    const load = (im: HTMLImageElement) => { if (!im.srcset) { im.srcset = im.dataset.srcset!; im.src = im.dataset.src!; } };
+    // load the rest after the page has finished loading, so the first photo stays fast
+    addEventListener('load', () => imgs.slice(1).forEach(load), { once: true });
+    let i = 0;
+    const ms = Number(el.dataset.interval) || 6000;
+    setInterval(() => {
+      if (document.hidden) return;
+      const next = (i + 1) % imgs.length;
+      load(imgs[next]);
+      if (!imgs[next].complete) return; // wait until it's ready
+      imgs[i].removeAttribute('data-active');
+      imgs[next].setAttribute('data-active', '');
+      i = next;
+    }, ms);
+  }
+</script>

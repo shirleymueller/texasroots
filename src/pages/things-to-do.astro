@@ -52,14 +52,14 @@ const sections = [
 >
   <section class="wrap max-w-3xl pt-10">
     <p class="eyebrow">Local guide</p>
-    <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Things to do in Fredericksburg, Texas</h1>
+    <h1 class="western mt-3 text-4xl  sm:text-5xl">Things to do in Fredericksburg, Texas</h1>
     <p class="mt-4 text-lg leading-relaxed text-ink/80">Our favorite ways to spend a Hill Country weekend, from the wine trail to Enchanted Rock, all within easy reach of Texas Roots B&amp;B.</p>
     <p class="mt-2 text-sm text-muted">Hours, reservations and prices change, so check each place before you go.</p>
   </section>
 
   {sections.map((s) => (
     <section class="wrap mt-16 max-w-5xl">
-      <h2 class="text-3xl">{s.h}</h2>
+      <h2 class="western text-3xl">{s.h}</h2>
       <p class="mt-2 max-w-2xl text-ink/80">{s.intro}</p>
       <div class="mt-6 grid gap-5 sm:grid-cols-2">
         {s.items.map((i) => (<div class="card p-6"><h3 class="text-xl">{i.t}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{i.d}</p></div>))}
@@ -68,10 +68,10 @@ const sections = [
   ))}
 
   <section class="wrap mt-20 max-w-5xl">
-    <div class="rounded-3xl bg-cedar p-8 text-white sm:p-12">
-      <h2 class="text-3xl text-white">Make Texas Roots your home base</h2>
-      <p class="mt-3 max-w-xl text-white/85">Walk to Main Street, drive to the wineries, come home to the hot tub. Book direct for the best price.</p>
-      <a href="/book" class="btn mt-6 bg-white text-cedar hover:bg-cream">Check availability</a>
+    <div class="wood rounded-lg p-8 ring-2 ring-gold/40 sm:p-12">
+      <h2 class="western text-3xl">Make Texas Roots your home base</h2>
+      <p class="mt-3 max-w-xl text-cream/85">Walk to Main Street, drive to the wineries, come home to the hot tub. Book direct for the best price.</p>
+      <a href="/book" class="btn-gold mt-6">Check availability</a>
     </div>
   </section>
 </Base>
